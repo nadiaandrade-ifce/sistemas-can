@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas e Aplicativos – IFCE Campus Canindé</title>
+<!--
+  COMO ATUALIZAR
+  - Todos os links estão na lista ITENS, mais abaixo (no <script>).
+  - Cada item tem: categoria, nome, link e sites onde aparece.
+    sites: ["dg","diren","ceb"]  -> aparece nos três
+  - Para adicionar um link, copie uma linha, mude o texto e salve.
+    Os três Google Sites mostram a mudança sozinhos.
+
+  COMO INCORPORAR NO GOOGLE SITES
+  - Inserir > Incorporar > Por URL e cole o endereço com o filtro do site:
+      DG:    .../index.html?site=dg
+      DIREN: .../index.html?site=diren
+      CEB:   .../index.html?site=ceb
+  - Sem ?site=..., a página mostra tudo.
+-->
+<style>
+  :root{
+    --verde:#1f7a34; --verde-claro:#e8f3ea; --texto:#1d2b20; --cinza:#5f6b62;
+    --borda:#d9e2db; --fundo:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo);}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px}
+  .topo{background:linear-gradient(135deg,#1f7a34,#2f9e55);color:#fff;border-radius:10px;padding:18px 20px;margin-bottom:16px}
+  .topo h1{margin:0;font-size:21px;font-weight:700;letter-spacing:.2px}
+  .topo p{margin:6px 0 0;font-size:14px;opacity:.92;line-height:1.4}
+  .busca{width:100%;padding:10px 14px;font-size:15px;border:1px solid var(--borda);border-radius:8px;margin-bottom:18px}
+  .busca:focus{outline:2px solid var(--verde);border-color:var(--verde)}
+  section{margin-bottom:22px}
+  h2{font-size:16px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--forte,var(--verde));color:var(--forte,var(--verde));letter-spacing:.2px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+  a.card{display:block;text-decoration:none;color:var(--texto);border:1px solid var(--linha,var(--borda));border-left:4px solid var(--forte,var(--verde));border-radius:8px;padding:11px 13px;background:var(--claro,#fff);transition:background .15s,box-shadow .15s,transform .15s}
+  a.card:hover,a.card:focus{background:var(--medio,var(--verde-claro));box-shadow:0 2px 8px rgba(0,0,0,.08);transform:translateY(-1px);outline:none}
+  .nome{font-weight:600;font-size:14px;line-height:1.3}
+  .desc{font-size:12.5px;color:var(--cinza);margin-top:4px;line-height:1.35}
+  .vazio{color:var(--cinza);font-size:14px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <h1>Painel Integrado de Sistemas e Aplicativos</h1>
+    <p>Resumo de todas as ferramentas de consulta, gestão e acompanhamento do IFCE Campus Canindé, em um só lugar.</p>
+  </header>
+  <input class="busca" id="busca" type="search" placeholder="Buscar sistema, aplicativo ou documento…" aria-label="Buscar">
+  <div id="conteudo"></div>
+  <p class="vazio" id="vazio">Nenhum item encontrado.</p>
+</div>
+
+<script>
+const TODOS = ["dg","diren","ceb"];
+const GESTAO = ["dg","diren"];
+
+// Nome de cada item: "nome" vale para todos os sites; "nomes" troca o nome só no site indicado,
+// para ficar igual aos botões que já existem em cada site.
+const ITENS = [
+  // ---------- Consultas Inteligentes ----------
+  {cat:"Consultas Inteligentes", nome:"Sistema de Consulta de Atribuições dos Setores", desc:"Regimento Interno (Res. CONSUP nº 5/2017) e Lei 8.112/1990", url:"https://claude.ai/artifact/UE2DcGx5Freq3Y7FGEPHB1", sites:TODOS},
+  {cat:"Consultas Inteligentes", nome:"Painel de Atribuições dos Setores - IFCE - CAN", desc:"Res. CONSUP/IFCE nº 005/2017", url:"https://script.google.com/a/macros/ifce.edu.br/s/AKfycbwZvLiXnhBvuoWSrkSfkBqDery6O8MSJldMw4NSj-xSPkByXdunCNvVm5HR5KGfKxsUHw/exec", sites:TODOS},
+  {cat:"Consultas Inteligentes", nome:"Sistema de Consulta ao RAD", desc:"Regulamentação das Atividades Docentes – resposta com artigo e página", url:"https://claude.ai/artifact/AmQ24H1Ph1sWyPx5hSzvJM", sites:TODOS},
+  {cat:"Consultas Inteligentes", nome:"Sistema de Consulta ao ROD", desc:"Regulamento da Organização Didática – resposta com artigo e página", url:"https://claude.ai/artifact/2WzSr8VcCY2etfgYJSzPtU#consultar", sites:TODOS},
+  {cat:"Consultas Inteligentes", nome:"Sistema de Consulta Horário Docente", nomes:{diren:"Sistema de Consulta aos Horários"}, desc:"RAD, Nota Técnica nº 3/2023/PROGEP e normas relacionadas", url:"https://claude.ai/artifact/SMp4cpTf1WTGThBAET4s3E", sites:TODOS},
+
+  // ---------- Ensino Médio ----------
+  {cat:"Ensino Médio", nome:"App de Acompanhamento - Ensino Médio", nomes:{ceb:"Aplicativo de Acompanhamento dos Alunos"}, desc:"AppSheet", url:"https://www.appsheet.com/start/bf29ac4b-798f-4e29-b915-8847cdf7cdf2", sites:TODOS},
+  {cat:"Ensino Médio", nome:"App de Registro de Saídas - Ensino Médio", nomes:{ceb:"Aplicativo de Controle de Saída"}, desc:"Acesso restrito aos setores", url:"https://www.appsheet.com/start/bfffb149-4eba-4820-9021-8fb286208cf5", sites:TODOS},
+  {cat:"Ensino Médio", nome:"Calculadora de Média Anual - Ensino Médio", nomes:{ceb:"Calculadora de Média Anual"}, desc:"", url:"https://claude.ai/artifact/51du69wZi3Uhd72o6pLLgg", sites:TODOS},
+  {cat:"Ensino Médio", nome:"Calculadora de Reprovação por Falta - Ensino Médio", nomes:{ceb:"Calculadora de Risco de Reprovação por Falta"}, desc:"", url:"https://claude.ai/artifact/LcvF5ceMymNxysndLH6Stg", sites:TODOS},
+  {cat:"Ensino Médio", nome:"Calculadora de Reprovação por Nota - Ensino Médio", nomes:{ceb:"Calculadora de Risco de Reprovação por Nota"}, desc:"", url:"https://claude.ai/artifact/Kxz57cXWYuh72bRz5kZUAo", sites:TODOS},
+  {cat:"Ensino Médio", nome:"Avaliação Diagnóstica - Ensino Médio", nomes:{ceb:"Avaliação Diagnóstica Longitudinal"}, desc:"Português e Matemática", url:"https://script.google.com/macros/s/AKfycbz25NAIVUiMoRZXus5k6qQKd-PPhGLWs4wy0tQOx1qzSq3ECrPMYPEGBLygN2372IRr2Q/exec", sites:TODOS},
+
+  // ---------- Gestão – TAES ----------
+  {cat:"Gestão – TAES", nome:"App de Acompanhamento de Afastamentos TAES", desc:"AppSheet", url:"https://www.appsheet.com/start/d17180bf-a337-4c57-8853-4868f63a1c1d", sites:TODOS},
+  {cat:"Gestão – TAES", nome:"Painel de PGD dos TAES para Publicização", desc:"Looker Studio", url:"https://lookerstudio.google.com/reporting/a0af9319-af45-4764-932f-6eb04f52ee19", sites:TODOS},
+  {cat:"Gestão – TAES", nome:"Aplicativo - Tipificações de Acompanhamento Setorial (CAE)", desc:"Solicitação de auxílios – AppSheet", url:"https://www.appsheet.com/start/0b01987e-1e03-44a2-bdeb-9aab435f05da", sites:TODOS},
+
+  // ---------- Gestão – Docentes ----------
+  {cat:"Gestão – Docentes", nome:"App de Acompanhamento Pit/Rit via login por Email", desc:"AppSheet", url:"https://www.appsheet.com/start/51592723-f634-443d-a256-19511866900b", sites:TODOS},
+  {cat:"Gestão – Docentes", nome:"Painel de Pit/Rit Publicizado no Site do Campus", desc:"Looker Studio", url:"https://lookerstudio.google.com/reporting/2e0f66ec-252f-4c91-a5b4-bd938ab27982", sites:TODOS},
+  {cat:"Gestão – Docentes", nome:"Sistema PITRIT", nomes:{diren:"Sistema Automatizado de PITRIT"}, desc:"Publicização de horários de aulas e atendimento a alunos", url:"https://proposta-completa.vercel.app", sites:TODOS},
+  {cat:"Gestão – Docentes", nome:"Vídeo Tutorial PITRIT", desc:"YouTube", url:"https://youtu.be/W-STP9rAv5Y", sites:TODOS},
+  {cat:"Gestão – Docentes", nome:"Tramitação do Processo PIT/RIT", desc:"Do docente à coordenação, no SEI", url:"https://codepen.io/Nadia-Ferreira/full/ByLxBYa", sites:TODOS},
+  {cat:"Gestão – Docentes", nome:"Guia Prático PIT/RIT", desc:"", url:"https://codepen.io/Nadia-Ferreira/full/pvEVzmw", sites:TODOS},
+  {cat:"Gestão – Docentes", nome:"App de Afastamento dos Docentes para Capacitação", nomes:{diren:"App de Afastamento dos Docentes para Capacitação (3 meses)"}, desc:"AppSheet", url:"https://www.appsheet.com/start/1bd9f15f-55a1-427c-9ad3-b50cd2e9f0ae", sites:TODOS},
+  {cat:"Gestão – Docentes", nome:"App de Registro dos Eventos do Campus", desc:"AppSheet", url:"https://www.appsheet.com/start/23cf2adb-efca-460c-8319-f9846f285bdc", sites:TODOS},
+
+  // ---------- Planejamento Acadêmico ----------
+  {cat:"Planejamento Acadêmico", nome:"Sistema para Criação dos Calendários Letivos", desc:"", url:"https://nadiaandrade-ifce.github.io/calendario/", sites:TODOS},
+  {cat:"Planejamento Acadêmico", nome:"Sistema para Criação dos Horários/Mapa de Salas", nomes:{diren:"Sistema Integrado para Horários e Mapa de Salas"}, desc:"", url:"https://nadiaandrade-ifce.github.io/ifce-horarios-integrado/painel-horarios.html", sites:TODOS},
+  {cat:"Planejamento Acadêmico", nome:"Fluxo de Criação dos Horários/Mapa de Salas", desc:"", url:"https://codepen.io/Nadia-Ferreira/full/KwavrZL", sites:TODOS},
+  {cat:"Planejamento Acadêmico", nome:"Vídeo com Tutorial para Criação dos Horários/Mapa de Salas", desc:"YouTube", url:"https://youtu.be/cmLh1IG0qR0", sites:TODOS},
+  {cat:"Planejamento Acadêmico", nome:"Como montar os horários!", desc:"Guia passo a passo", url:"https://claude.ai/artifact/JD2w3eVPwCai9kTCTTgJX7", sites:TODOS},
+  {cat:"Planejamento Acadêmico", nome:"Como montar os Mapas de Sala!", desc:"Guia passo a passo", url:"https://claude.ai/artifact/D1CXgkAU1ruwtp3GebGVMs", sites:TODOS},
+  {cat:"Planejamento Acadêmico", nome:"Sistema de Lotação do Semestre (Coordenações)", nomes:{diren:"Sistema para Criação da Lotação do Semestre pelos Coordenadores"}, desc:"", url:"https://script.google.com/a/macros/ifce.edu.br/s/AKfycbwiQqYETtme9IouZ9Pk88Pu1TzJSVVPjWEuuIUytuaOPWYRlQ9qertf26cfqzHwShID/exec", sites:TODOS},
+  {cat:"Planejamento Acadêmico", nome:"Mapeamento dos Espaços do Ensino (Salas e Laboratórios)", desc:"", url:"https://docs.google.com/document/d/1Rr-lYxmOsOiUqngXTvh_2lvJcl7c3-Flb9y4oT2aKjI/edit?usp=sharing", sites:TODOS},
+  {cat:"Planejamento Acadêmico", nome:"Acesso às Atas de Atendimento (ASSDIREN)", desc:"Formulário", url:"https://forms.gle/CW54y3MWGVhumujT7", sites:TODOS},
+
+  // ---------- Documentos Institucionais ----------
+  {cat:"Documentos Institucionais", nome:"Regulamento de Organização Didática (ROD)", desc:"PDF", url:"https://drive.google.com/file/d/1k2AUJOMl-86nSj3jMOIao0F33LeL6fcF/view?usp=sharing", sites:TODOS},
+  {cat:"Documentos Institucionais", nome:"Regulamentação das Atividades Docentes (RAD)", desc:"PDF", url:"https://drive.google.com/file/d/14pMZjjbTwYTvkULYdQUthVugkYrNPNz_/view?usp=sharing", sites:TODOS},
+  {cat:"Documentos Institucionais", nome:"Regulamento do Conselho de Classe", desc:"PDF", url:"https://drive.google.com/file/d/13r_zcNZNKvUuWd8Bpcbd9Mfn-Kge2zY6/view?usp=sharing", sites:TODOS},
+  {cat:"Documentos Institucionais", nome:"Regulamentos dos Laboratórios de Ensino", desc:"Página da DIREN com os regulamentos", url:"https://sites.google.com/ifce.edu.br/diren-caninde/laboratórios", sites:TODOS},
+
+  // ---------- Sites do Campus ----------
+  // "proprio" esconde o link do site onde a página está incorporada
+  {cat:"Sites do Campus", nome:"Site da Direção Geral (DG/CAN)", nomes:{diren:"Acesso ao Site da Direção Geral (DG/CAN)"}, desc:"dg.caninde@ifce.edu.br", url:"https://sites.google.com/ifce.edu.br/dg-ifce-can", sites:TODOS, proprio:"dg"},
+  {cat:"Sites do Campus", nome:"Site da DIREN", desc:"diren.caninde@ifce.edu.br", url:"https://sites.google.com/ifce.edu.br/diren-caninde/início", sites:TODOS, proprio:"diren"},
+  {cat:"Sites do Campus", nome:"Site do CEB - Ensino Médio", desc:"ceb@caninde.ifce.edu.br", url:"https://sites.google.com/ifce.edu.br/ceb-can/inicio", sites:TODOS, proprio:"ceb"},
+  {cat:"Sites do Campus", nome:"Site do GAB", nomes:{diren:"Acesso ao Site do Gabinete (GAB/CAN)"}, desc:"gabinete.caninde@ifce.edu.br", url:"https://sites.google.com/ifce.edu.br/gab-can", sites:TODOS},
+];
+
+// Ordem das categorias em cada site
+const ORDEM = {
+  dg:    ["Consultas Inteligentes","Gestão – TAES","Gestão – Docentes","Planejamento Acadêmico","Ensino Médio","Documentos Institucionais","Sites do Campus"],
+  diren: ["Consultas Inteligentes","Gestão – Docentes","Planejamento Acadêmico","Gestão – TAES","Ensino Médio","Documentos Institucionais","Sites do Campus"],
+  ceb:   ["Ensino Médio","Consultas Inteligentes","Gestão – Docentes","Planejamento Acadêmico","Gestão – TAES","Documentos Institucionais","Sites do Campus"],
+};
+
+// Cor de cada categoria: forte (título e borda), claro (fundo do card), medio (ao passar o mouse), linha (contorno)
+const CORES = {
+  "Consultas Inteligentes":   {forte:"#1f6fb2", claro:"#eef5fc", medio:"#dcebf8", linha:"#cfe1f3"},
+  "Ensino Médio":             {forte:"#c46a12", claro:"#fff5ea", medio:"#ffe8cf", linha:"#f6dcc0"},
+  "Gestão – TAES":            {forte:"#7a4fb5", claro:"#f5f0fc", medio:"#e9dff8", linha:"#e0d4f2"},
+  "Gestão – Docentes":        {forte:"#1f7a34", claro:"#eef8f0", medio:"#dcf0e0", linha:"#cfe7d4"},
+  "Planejamento Acadêmico":   {forte:"#0f7f86", claro:"#ecf8f8", medio:"#d6f0f1", linha:"#c8e7e8"},
+  "Documentos Institucionais":{forte:"#a83c5a", claro:"#fcf0f3", medio:"#f8dfe6", linha:"#f0d2db"},
+  "Sites do Campus":          {forte:"#5b6470", claro:"#f4f6f8", medio:"#e6eaee", linha:"#dde2e7"},
+};
+
+const param = new URLSearchParams(location.search).get("site");
+const site = TODOS.includes((param||"").toLowerCase()) ? param.toLowerCase() : null;
+
+const visiveis = ITENS.filter(i => !site || (i.sites.includes(site) && i.proprio !== site));
+const ordem = site ? ORDEM[site] : [...new Set(ITENS.map(i => i.cat))];
+
+const nomeDe = i => (site && i.nomes && i.nomes[site]) || i.nome;
+
+const conteudo = document.getElementById("conteudo");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+ordem.forEach(cat => {
+  const itens = visiveis.filter(i => i.cat === cat);
+  if (!itens.length) return;
+  const sec = document.createElement("section");
+  const cor = CORES[cat];
+  if (cor) Object.entries(cor).forEach(([k, v]) => sec.style.setProperty("--" + k, v));
+  sec.innerHTML = `<h2>${esc(cat)}</h2><div class="grade">` +
+    itens.map(i => `<a class="card" href="${esc(i.url)}" target="_blank" rel="noopener"
+        data-busca="${esc((nomeDe(i)+" "+i.desc+" "+cat).toLowerCase())}">
+        <div class="nome">${esc(nomeDe(i))}</div>${i.desc ? `<div class="desc">${esc(i.desc)}</div>` : ""}</a>`).join("") +
+    `</div>`;
+  conteudo.appendChild(sec);
+});
+
+const tirarAcento = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+document.getElementById("busca").addEventListener("input", e => {
+  const q = tirarAcento(e.target.value.trim().toLowerCase());
+  let total = 0;
+  document.querySelectorAll("section").forEach(sec => {
+    let n = 0;
+    sec.querySelectorAll("a.card").forEach(a => {
+      const ok = !q || tirarAcento(a.dataset.busca).includes(q);
+      a.style.display = ok ? "" : "none";
+      if (ok) n++;
+    });
+    sec.style.display = n ? "" : "none";
+    total += n;
+  });
+  document.getElementById("vazio").style.display = total ? "none" : "block";
+});
+</script>
+</body>
+</html>
