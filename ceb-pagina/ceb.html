@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEB/CAN – Coordenadoria do Ensino Básico – IFCE Campus Canindé</title>
+<!--
+  COMO ATUALIZAR
+  - Todo o conteúdo está na lista ABAS, no <script> abaixo.
+  - Cada aba tem blocos; cada bloco tem grupos de itens: {nome:"...", url:"..."}.
+    Item ainda sem arquivo: url:"" (aparece como "Em breve").
+  - Figuras ficam na pasta img/ do repositório.
+  - Salve (Commit) e o Google Sites mostra a mudança sozinho.
+
+  COMO INCORPORAR NO GOOGLE SITES
+  - Inserir > Incorporar > Por URL > https://nadiaandrade-ifce.github.io/sistemas-can/ceb.html
+  - Abrir direto numa aba: ceb.html#semestres, #saida, #pei, #regulamento, #atividades, #documentos
+-->
+<style>
+  :root{--texto:#1d2b20;--cinza:#5f6b62;--borda:#dde5df;--verde:#1f7a34}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px}
+
+  /* Cabeçalho */
+  .topo{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,#1f7a34,#2f9e55);color:#fff;border-radius:10px;padding:16px 20px}
+  .topo .perfil{display:flex;flex-direction:column;gap:6px;width:210px;flex:none}
+  .topo .logo{background:#fff;border-radius:8px;padding:6px 10px;display:flex;justify-content:center}
+  .topo .logo img{height:44px;width:auto;display:block}
+  .topo .tit{flex:1 1 auto}
+  @media (max-width:520px){.topo h1{white-space:normal}}
+  .topo h1{margin:0;font-size:clamp(15px,2.3vw,21px);font-weight:700;letter-spacing:.2px;white-space:nowrap}
+  .topo a.mail{display:block;text-align:center;font-size:12.5px;color:#1f7a34;font-weight:600;text-decoration:none;background:#fff;border-radius:8px;padding:6px 8px;white-space:nowrap}
+  .topo a.mail:hover{background:#eef8f0}
+  .topo .resp{margin:6px 0 0;font-size:14px}
+  .topo .resp a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .topo .resp span{opacity:.9}
+  .topo .cursos-nomes{margin:6px 0 0;font-size:13.5px;opacity:.92}
+
+  /* Cursos */
+  .cursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+  .curso{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/5;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .curso img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+  .curso:hover img{transform:scale(1.03)}
+  .curso span{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;color:#fff;font-weight:700;font-size:16px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+  .curso small{display:block;font-weight:400;font-size:12px;opacity:.9}
+
+  /* Acesso rápido */
+  .rapido{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px}
+  .rapido a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;border-radius:12px;padding:13px 16px;font-weight:700;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:transform .15s,filter .15s}
+  .rapido a:hover{transform:translateY(-1px);filter:brightness(1.07)}
+  .rapido a .ic{font-size:26px}
+  .rapido a small{display:block;font-weight:400;font-size:12.5px;opacity:.92}
+  .r-saida{background:linear-gradient(135deg,#b4540c,#e07b1a)}
+  .r-acomp{background:linear-gradient(135deg,#1f6fb2,#3b8fd6)}
+  .r-horario{background:linear-gradient(135deg,#1f7a34,#2f9e55)}
+  .r-extra{background:linear-gradient(135deg,#7a4fb5,#9a72d1)}
+
+  /* Busca e abas */
+  .busca{width:100%;padding:10px 14px;font-size:15px;border:1px solid var(--borda);border-radius:8px;margin:0 0 12px}
+  .busca:focus{outline:2px solid var(--verde);border-color:var(--verde)}
+  .abas{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;margin-bottom:14px}
+  .aba{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--linha);background:var(--claro);color:var(--forte);font:600 13.5px "Segoe UI",Roboto,Arial,sans-serif;padding:10px 12px;border-radius:10px;cursor:pointer;line-height:1.25}
+  .aba .num{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#fff;border:1px solid var(--linha)}
+  .aba:hover{background:var(--medio)}
+  .aba.ativa{background:var(--forte);border-color:var(--forte);color:#fff}
+  .aba.ativa .num{background:rgba(255,255,255,.2);border-color:transparent;color:#fff}
+
+  /* Painel da aba */
+  .painel{border:1px solid var(--linha);border-top:4px solid var(--forte);border-radius:12px;padding:16px 18px;background:#fff}
+  .painel > h2{margin:0 0 4px;font-size:20px;color:var(--forte)}
+  .painel > .intro{margin:0 0 10px;font-size:14px;color:var(--cinza)}
+  .indice{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;font-size:13px;color:var(--cinza);align-items:center}
+  .indice a{text-decoration:none;color:var(--forte);background:var(--claro);border:1px solid var(--linha);border-radius:16px;padding:4px 10px;font-weight:600}
+  .indice a:hover{background:var(--medio)}
+  .bloco{margin-top:20px;scroll-margin-top:10px}
+  .bloco h3{margin:0;font-size:16px;color:var(--forte);padding-bottom:6px;border-bottom:2px solid var(--forte);letter-spacing:.2px}
+  .bloco .desc{margin:6px 0 4px;font-size:13.5px;color:var(--cinza)}
+  h4{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--cinza);margin:12px 0 7px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px}
+  a.card,div.card{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--texto);border:1px solid var(--linha);border-left:4px solid var(--forte);border-radius:8px;padding:10px 12px;background:var(--claro);transition:background .15s,box-shadow .15s,transform .15s}
+  a.card:hover,a.card:focus{background:var(--medio);box-shadow:0 2px 8px rgba(0,0,0,.08);transform:translateY(-1px);outline:none}
+  a.card.destaque{border-width:2px;border-left-width:6px;background:#fff}
+  div.card{opacity:.6;border-left-style:dashed}
+  .card .ic{font-size:18px;line-height:1.2}
+  .nome{font-weight:600;font-size:14px;line-height:1.3}
+  .tipo{font-size:12px;color:var(--cinza);margin-top:2px}
+
+  /* Figuras */
+  .corpo.com-fig{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+  .corpo.com-fig .grade{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .figuras{display:grid;gap:10px;margin-top:10px}
+  @media (max-width:760px){.corpo.com-fig{grid-template-columns:1fr}}
+  figure{margin:0;border:1px solid var(--linha);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
+  figure img{width:100%;height:190px;object-fit:contain;display:block;background:#fff}
+  figcaption{font-size:13px;padding:8px 12px;color:var(--cinza);border-top:1px solid var(--linha);display:flex;justify-content:space-between;gap:8px}
+  figcaption b{color:var(--texto);font-weight:600}
+  .pdf{border:1px solid var(--linha);border-radius:10px;overflow:hidden;background:#fff}
+  .pdf iframe{width:100%;height:230px;border:0;display:block}
+  .pdf div{font-size:13px;padding:8px 12px;color:var(--cinza);border-top:1px solid var(--linha)}
+
+  /* Busca */
+  .res-sec{margin-bottom:14px}
+  .res-sec h4{margin:0 0 7px;font-size:13px;color:var(--forte)}
+  .vazio{color:var(--cinza);font-size:14px}
+
+  /* Ampliar figura */
+  .zoom{position:fixed;inset:0;background:rgba(15,20,17,.9);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px;z-index:10}
+  .zoom.on{display:flex}
+  .zoom img{max-width:100%;max-height:calc(100% - 50px);border-radius:6px;background:#fff}
+  .zoom .acoes{margin-top:10px;display:flex;gap:10px}
+  .zoom button,.zoom a{font:600 13px "Segoe UI",Roboto,Arial,sans-serif;border:0;border-radius:20px;padding:8px 14px;cursor:pointer;background:#fff;color:#1d2b20;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <div class="perfil">
+      <div class="logo"><img src="img/logo-ifce.png" alt="Instituto Federal do Ceará – Campus Canindé"></div>
+      <a class="mail" href="mailto:ceb@caninde.ifce.edu.br" target="_blank" rel="noopener">✉ ceb@caninde.ifce.edu.br</a>
+    </div>
+    <div class="tit">
+      <h1>Coordenadoria do Ensino Básico (CEB-CAN)</h1>
+      <p class="resp"><a href="mailto:nadia.andrade@ifce.edu.br" target="_blank" rel="noopener" title="Enviar e-mail">Profa. Nádia Ferreira de Andrade Esmeraldo</a></p>
+      <p class="cursos-nomes">Técnico em Eventos · Técnico em Eletrônica</p>
+    </div>
+  </header>
+
+  <div class="cursos">
+    <a class="curso" href="https://portal.ifce.edu.br/cursos/caninde-eventos/" target="_blank" rel="noopener">
+      <img src="img/curso-eventos.jpg" alt="Ilustração do Curso Técnico em Eventos">
+      <span>Curso Técnico em Eventos<small>Ver página do curso no portal do IFCE</small></span>
+    </a>
+    <a class="curso" href="https://portal.ifce.edu.br/cursos/caninde-eletronica/" target="_blank" rel="noopener">
+      <img src="img/curso-eletronica.jpg" alt="Ilustração do Curso Técnico em Eletrônica">
+      <span>Curso Técnico em Eletrônica<small>Ver página do curso no portal do IFCE</small></span>
+    </a>
+  </div>
+
+  <!-- Acesso rápido: o que mais se usa no dia a dia -->
+  <div class="rapido">
+    <a class="r-saida" href="https://www.appsheet.com/start/bfffb149-4eba-4820-9021-8fb286208cf5" target="_blank" rel="noopener">
+      <span class="ic">🚪</span><span>Liberar saída de aluno<small>Portaria e setores</small></span></a>
+    <a class="r-acomp" href="https://www.appsheet.com/start/bf29ac4b-798f-4e29-b915-8847cdf7cdf2" target="_blank" rel="noopener">
+      <span class="ic">📝</span><span>Registrar acompanhamento<small>Observações sobre alunos</small></span></a>
+    <a class="r-horario" href="https://docs.google.com/spreadsheets/d/1KJGgHI_xa1B_zCrgu5arpED7-d1U66b0EKTKpUZOeuQ/edit?usp=sharing" target="_blank" rel="noopener">
+      <span class="ic">🕒</span><span>Horário do semestre<small>Horário Dinâmico 2026.2</small></span></a>
+    <a class="r-extra" href="https://drive.google.com/file/d/1Pu74niK8vBb2eQ_cRcqhpvntv3hWXxRN/view?usp=sharing" target="_blank" rel="noopener">
+      <span class="ic">🎭</span><span>Atividades extracurriculares<small>Semestre 2026.2</small></span></a>
+  </div>
+
+  <input class="busca" id="busca" type="search" placeholder="🔍 Buscar em todas as abas: documento, planilha, formulário, aplicativo…" aria-label="Buscar">
+  <nav class="abas" id="abas"></nav>
+  <main id="conteudo"></main>
+</div>
+
+<div class="zoom" id="zoom" role="dialog" aria-modal="true">
+  <img id="zoom-img" alt="">
+  <div class="acoes">
+    <a id="zoom-abrir" href="#" target="_blank" rel="noopener">Abrir em tamanho real ↗</a>
+    <button id="zoom-fechar">Fechar ✕</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONTEÚDO DA PÁGINA – edite aqui
+// Cada ABA tem BLOCOS; cada bloco tem GRUPOS de itens {nome, url}.
+// ============================================================
+const ABAS = [
+
+  // ---------------------------------------------------------- 1
+  { id:"semestres", icone:"📅", titulo:"Informações dos Semestres", cor:"azul",
+    intro:"Tudo do semestre em andamento e dos anteriores: horários, calendários, salas e listas de apoio.",
+    blocos:[
+      { id:"s-2026-2", titulo:"Semestre 2026.2 (atual)", grupos:[
+        { itens:[
+          {nome:"Horário Dinâmico do Semestre 2026.2", url:"https://docs.google.com/spreadsheets/d/1KJGgHI_xa1B_zCrgu5arpED7-d1U66b0EKTKpUZOeuQ/edit?usp=sharing", destaque:true},
+          {nome:"Horário das Turmas de 2026.2", url:"https://drive.google.com/file/d/1fN0Rm7BxNUHMDRgVGevPp8vLJpgCAlH1/view?usp=sharing"},
+          {nome:"Alocação dos Espaços 2026.2", url:"https://drive.google.com/file/d/1o-waiyyYKXw_bH84iCqPLI9HgOcXPDU9/view?usp=sharing"},
+          {nome:"Atividades Extracurriculares 2026.2", url:"https://drive.google.com/file/d/1Pu74niK8vBb2eQ_cRcqhpvntv3hWXxRN/view?usp=sharing"},
+          {nome:"Calendário Ensino Médio 2026", url:"https://drive.google.com/file/d/1xwS5eCLOrYQfLl6fsLWK3GR-EYHYD2vU/view?usp=sharing"},
+        ]},
+      ]},
+      { id:"s-2026-1", titulo:"Semestre 2026.1", grupos:[
+        { itens:[
+          {nome:"Horário das Turmas de 2026.1", url:"https://drive.google.com/file/d/1TjbYdNEddkoOaJx64HZsPmXdlYJhKaUV/view?usp=sharing"},
+          {nome:"Alocação dos Espaços 2026.1", url:"https://drive.google.com/file/d/1mNWOOMNgcVTdY92hu1N95iimR0XOS1mq/view?usp=sharing"},
+        ]},
+      ]},
+      { id:"s-2025-2", titulo:"Semestre 2025.2", grupos:[
+        { itens:[
+          {nome:"Calendário Ensino Médio 2025.2", url:"https://drive.google.com/file/d/1eqPWveiC1o0tb8u8M6ioGGrvcK5LbSeG/view?usp=sharing"},
+          {nome:"Horário das Turmas de 2025.2", url:"https://drive.google.com/file/d/1ykCoX5wbDBjprJmmI4tR1OF7TrTlqc9b/view?usp=sharing"},
+          {nome:"Alocação dos Espaços 2025.2", url:"https://drive.google.com/file/d/1sL5gPLoERWEGBm_Ue7Q0VMOMZmdZ9FHi/view?usp=sharing"},
+          {nome:"Atividades Extracurriculares 2025.2", url:"https://docs.google.com/presentation/d/1dsL7ZAOk5aTLKN7sVl3-XrLFJg_ZSRQ8/edit?usp=sharing&ouid=115623817606278005360&rtpof=true&sd=true"},
+        ]},
+      ]},
+      { id:"s-listas", titulo:"Listas de apoio", desc:"Contatos dos alunos, Pé de Meia e professores que atuam no Ensino Médio.", grupos:[
+        { itens:[
+          {nome:"Email Institucional dos Alunos", url:"https://docs.google.com/spreadsheets/d/15fKGb86GZrsDTfsqc91DkL0dvv-sw87i/edit?usp=sharing&ouid=105411671186664803529&rtpof=true&sd=true"},
+          {nome:"Controle do Pé de Meia dos Alunos", url:"https://docs.google.com/spreadsheets/d/1WbpiDH6G69FODJBxRxipsHToKx1ubs6K/edit?usp=sharing&ouid=115623817606278005360&rtpof=true&sd=true"},
+          {nome:"Professores em atuação no EM", url:"https://docs.google.com/spreadsheets/d/1i9o0oM4dtFWE3lfCDLQBwJioyXRiyVa6/edit?usp=sharing&ouid=115623817606278005360&rtpof=true&sd=true"},
+        ]},
+      ]},
+    ]},
+
+  // ---------------------------------------------------------- 2
+  { id:"saida", icone:"🚪", titulo:"Acompanhamento e Liberação de Saída", cor:"laranja",
+    intro:"Para liberar a saída de alunos na portaria e nos setores, registrar ocorrências e acompanhar o desempenho das turmas.",
+    blocos:[
+      { id:"b-saida", titulo:"🚪 Liberação de saída de alunos", desc:"Use o app para registrar e conferir a saída. Veja no fluxo como funciona com e sem autorização prévia.", grupos:[
+        { itens:[
+          {nome:"Aplicativo de Controle de Saída – Acesso Restrito aos Setores", url:"https://www.appsheet.com/start/bfffb149-4eba-4820-9021-8fb286208cf5", destaque:true},
+          {nome:"Fluxo de Saídas – Autorização", url:"https://drive.google.com/file/d/1WchscETZom1saAqXcHRAY9AY8aoXYkhd/view?usp=sharing"},
+        ]},
+      ], figuras:[
+        {src:"img/fluxo-saidas.jpg", titulo:"Fluxo de Controle e Liberação de Saídas de Alunos"},
+      ]},
+      { id:"b-acomp", titulo:"📝 Acompanhamento dos alunos", desc:"Registre observações sobre os alunos. O app avisa a coordenação e, nos casos complexos, a CAE/CTP.", grupos:[
+        { itens:[
+          {nome:"Aplicativo de Acompanhamento dos Alunos", url:"https://www.appsheet.com/start/bf29ac4b-798f-4e29-b915-8847cdf7cdf2", destaque:true},
+          {nome:"Fluxo de Registro e Acompanhamento de Observações", figura:"img/fluxo-acompanhamento.jpg"},
+        ]},
+      ], figuras:[
+        {src:"img/fluxo-acompanhamento.jpg", titulo:"Fluxo de Registro e Acompanhamento de Observações"},
+      ]},
+      { id:"b-calc", titulo:"🧮 Notas, faltas e consultas", desc:"Calcule médias e o risco de reprovação, e tire dúvidas sobre o ROD.", grupos:[
+        { itens:[
+          {nome:"Calculadora de Média Anual", url:"https://claude.ai/artifact/51du69wZi3Uhd72o6pLLgg"},
+          {nome:"Calculadora de Risco de Reprovação por Falta", url:"https://claude.ai/artifact/LcvF5ceMymNxysndLH6Stg"},
+          {nome:"Calculadora de Risco de Reprovação por Nota", url:"https://claude.ai/artifact/Kxz57cXWYuh72bRz5kZUAo"},
+          {nome:"Sistema de Consulta ao ROD", url:"https://claude.ai/artifact/2WzSr8VcCY2etfgYJSzPtU#consultar"},
+        ]},
+      ]},
+      { id:"b-planilhas", titulo:"📊 Planilhas e avaliações", grupos:[
+        { itens:[
+          {nome:"Elegibilidade Pé de Meia", url:"https://docs.google.com/spreadsheets/d/1E726c9K7FOy6dCrPfLyQqQaO8RbA2iN2/edit?usp=drive_link&ouid=109556011828750107165&rtpof=true&sd=true"},
+          {nome:"Conselho de Classe", url:"https://docs.google.com/spreadsheets/d/1Ot24o1Y72wAKaXQYAZPNpmT4CPcfFpHl-AlYU1rR_sA/edit?usp=sharing"},
+          {nome:"Premiação por Turmas", url:"https://docs.google.com/spreadsheets/d/1DggW5LOWd4uzAJFC2SF4b98KPkhsZfq0TgCnc9Lo0Qs/edit?usp=sharing"},
+          {nome:"Avaliação Diagnóstica Longitudinal – Português e Matemática", url:"https://script.google.com/macros/s/AKfycbz25NAIVUiMoRZXus5k6qQKd-PPhGLWs4wy0tQOx1qzSq3ECrPMYPEGBLygN2372IRr2Q/exec"},
+        ]},
+      ]},
+    ]},
+
+  // ---------------------------------------------------------- 3
+  { id:"pei", icone:"📘", titulo:"PEI e Disciplinas Extracurriculares", cor:"roxo",
+    intro:"Planos de estudo individual e a criação de disciplinas extracurriculares, com modelos de PUD.",
+    blocos:[
+      { id:"b-pei", titulo:"📘 PEI – Plano de Estudo Individual", grupos:[
+        { itens:[
+          {nome:"Modelo de PUD para o PEI", url:"https://docs.google.com/document/d/1dSZ0CX_SU7bCeewGrXeJo4azGcvdZu6Q/edit?usp=sharing&ouid=115623817606278005360&rtpof=true&sd=true"},
+          {nome:"Planilha Controle do PEI 2026", url:"https://docs.google.com/spreadsheets/d/1XFbw1iydRXQrGI3M6DB5318foLm3LwnTlBGcQGr5kBc/edit?usp=sharing"},
+          {nome:"Planilha Controle do PEI 2025.2", url:"https://docs.google.com/spreadsheets/d/1DYh-kUcXHralDflXgSqfF78RV1vo86_ei5bPZJm-l4E/edit?usp=sharing"},
+        ]},
+      ]},
+      { id:"b-extra", titulo:"🧩 Disciplinas Extracurriculares", desc:"Passo a passo: elaborar o PUD, abrir o processo no SEI, anexar as resoluções e encaminhar.", grupos:[
+        { itens:[
+          {nome:"Resolução CONSUP/IFCE nº 129, de 17/11/2023", url:"https://drive.google.com/file/d/1FuaL4PwKL9XTVOd9yJNS9h-BtheVYdfD/view?usp=sharing"},
+          {nome:"Resolução nº 120, de 27/11/2017", url:"https://drive.google.com/file/d/11UVvV1KlUFBZ0Rixh8er-iCrotcSUp1S/view?usp=sharing"},
+          {nome:"Modelo de PUD – Disciplina Extracurricular", url:"https://docs.google.com/document/d/1kV2orf7wsh0s3bIghuRhm6wGp3FLWPVf/edit?usp=sharing&ouid=115623817606278005360&rtpof=true&sd=true"},
+        ]},
+      ], figuras:[
+        {src:"img/fluxo-disciplina-extracurricular.jpg", titulo:"Processo de Criação de Disciplina Extracurricular"},
+      ]},
+    ]},
+
+  // ---------------------------------------------------------- 4
+  { id:"regulamento", icone:"📏", titulo:"Regulamento e Reposição de Aulas", cor:"rosa",
+    intro:"Regras do campus para o Ensino Médio e os formulários de reposição e anteposição de aulas.",
+    blocos:[
+      { id:"b-regras", titulo:"📏 Regulamento do Campus para o Ensino Médio", grupos:[
+        { itens:[
+          {nome:"Regras de Convivência", url:"https://drive.google.com/file/d/1NLS4qBkk7IadIoxZyDhPa2oir7xdI6fg/view?usp=sharing"},
+          {nome:"Uso do Celular em Sala", url:"https://drive.google.com/file/d/1K1SJhCW9vcCRg71k4a8k6LyEHDRToTah/view?usp=sharing"},
+          {nome:"Obrigatoriedade do Uniforme", url:"https://drive.google.com/file/d/1zD43Ft4eXqIInqRxZfbkMFAr0z0VCWxz/view?usp=sharing"},
+          {nome:"Uniforme Escolar – Minuta", url:"https://docs.google.com/document/d/1Ke43V1jgvjOJE2czJ5-FOfP525lrglVH-MohP57b5nE/edit?usp=sharing"},
+          {nome:"Fluxo de Saídas – Autorização", url:"https://drive.google.com/file/d/1WchscETZom1saAqXcHRAY9AY8aoXYkhd/view?usp=sharing"},
+        ]},
+      ]},
+      { id:"b-reposicao", titulo:"🔁 Reposição e Anteposição de Aulas", desc:"Preencha o formulário e envie os arquivos para a coordenação.", grupos:[
+        { itens:[
+          {nome:"Formulário de Anteposição/Reposição", url:"https://drive.google.com/file/d/1N-__zYz5JEczrtvzlBVTnnZ4WdsE7i5C/view?usp=sharing"},
+          {nome:"Envio de Arquivos para Coordenação", url:"https://drive.google.com/drive/folders/1USIBuxU1mokzChVDVB9oCPZ2gy5sJcog?usp=sharing"},
+        ]},
+      ]},
+    ]},
+
+  // ---------------------------------------------------------- 5
+  { id:"atividades", icone:"🏅", titulo:"Visitas, ENEM, Olimpíadas e Feira", cor:"verdeagua",
+    intro:"Atividades pedagógicas: visitas técnicas, preparação para o ENEM, Comitê Olímpico e Feira de Ciências.",
+    blocos:[
+      { id:"b-visitas", titulo:"🚌 Visitas Técnicas", desc:"Siga o fluxo, preencha o formulário e peça a autorização dos responsáveis.", grupos:[
+        { itens:[
+          {nome:"Fluxo a ser seguido para Visitas", url:"https://drive.google.com/file/d/1KldjJCaHECd_faimjXjpR8ETRlvvfBXn/view?usp=sharing"},
+          {nome:"Formulário de Visita Técnica", url:"https://docs.google.com/document/d/1x77KEy842VJJa9M6q2NrgStfwWBjIoxW/edit?usp=sharing&ouid=115623817606278005360&rtpof=true&sd=true"},
+          {nome:"Autorização para os Responsáveis", url:"https://docs.google.com/document/d/1LvbiASXbutrH_Oa85n2tRHxJuivbnlKT/edit?usp=sharing&ouid=115623817606278005360&rtpof=true&sd=true"},
+        ]},
+      ]},
+      { id:"b-enem", titulo:"🎯 Atividades com Foco no ENEM", grupos:[
+        { titulo:"2026", itens:[
+          {nome:"Cronograma dos Aulões 2026", url:"https://drive.google.com/file/d/12zp-unxkqJXmBOmc9U3aMmxzPJnyvDH_/view?usp=sharing"},
+          {nome:"Simulado ENEM 2026 – Resultados", url:"https://nadiaandrade-ifce.github.io/notas-simulado/professores.html"},
+        ]},
+        { titulo:"2025", itens:[
+          {nome:"Cronograma dos Aulões 2025", url:"https://drive.google.com/file/d/1NOirdhxAX2fMN3VkoPBUb_KpLs62qT-b/view?usp=sharing"},
+          {nome:"Simulado ENEM 2025 – Resultados", url:"https://docs.google.com/spreadsheets/d/1SBAeyp8LgcIPAoWu-NPo6FpuSE6xq1D5pPetbxmpDas/edit?usp=sharing"},
+          {nome:"Laboratório de Redação – Folha", url:"https://drive.google.com/file/d/1-1Rp4qhIGI3WbESAi48YS1UWQ0ZxuHXd/view?usp=sharing"},
+        ]},
+      ]},
+      { id:"b-coi", titulo:"🏅 Comitê Olímpico Institucional (COI)", grupos:[
+        { itens:[
+          {nome:"Portaria do COI", url:"https://drive.google.com/file/d/1hKX7deyXTr-0hXgNte5lvZiN8nJgFwXy/view?usp=sharing"},
+          {nome:"Olimpíadas 2025", url:"https://drive.google.com/file/d/17VqDKk713a01ebJC5fwXRQkHQ9bzrzXP/view?usp=sharing"},
+        ]},
+        { titulo:"Relatórios", itens:[
+          {nome:"Relatório COI 2023", url:"https://drive.google.com/file/d/1GPQpQccK5Wiw0vSqWW0cNbJfnIF28Rc8/view?usp=sharing"},
+          {nome:"Relatório COI 2024", url:""},
+          {nome:"Relatório COI 2025", url:""},
+        ]},
+      ], figuras:[
+        {src:"img/coi-mascote.jpg", titulo:"Mascote das Olimpíadas do Conhecimento"},
+      ], pdf:{src:"https://drive.google.com/file/d/17VqDKk713a01ebJC5fwXRQkHQ9bzrzXP/preview", titulo:"Calendário das Olimpíadas 2025"}},
+      { id:"b-feira", titulo:"🔬 Feira de Ciências (Universo IFCE)", grupos:[
+        { titulo:"I Feira de Ciências e Tecnologia (2025)", itens:[
+          {nome:"I Feira de Ciências e Tecnologia (2025)", url:"https://drive.google.com/file/d/1xZSP7rqSb-mDgN-QTl7T4dePpdYAUpVR/view?usp=sharing"},
+          {nome:"I Feira – Inscrições", url:"https://docs.google.com/forms/d/e/1FAIpQLSeUnZ4v7zgdeomZcrfmSlXlMkr3ptWYsGe0dRIthU9b8zkTiQ/viewform?usp=sharing&ouid=115623817606278005360"},
+          {nome:"I Feira – Fotos", url:"https://drive.google.com/drive/folders/1qhUiTgzwtwySdbE82_1pGujv2mOEV4nY?usp=sharing"},
+        ]},
+        { titulo:"II Feira de Ciências e Tecnologia (2026)", itens:[
+          {nome:"II Feira de Ciências e Tecnologia (2026)", url:""},
+        ]},
+      ]},
+    ]},
+
+  // ---------------------------------------------------------- 6
+  { id:"documentos", icone:"📚", titulo:"Documentos", cor:"verde",
+    intro:"Todos os documentos em um só lugar: dos cursos, institucionais do IFCE e do PNLD.",
+    blocos:[
+      { id:"b-cursos", titulo:"🎓 Documentos dos Cursos", grupos:[
+        { titulo:"Técnico em Eventos", itens:[
+          {nome:"PPC e PUDs do Curso de Eventos", url:"https://drive.google.com/file/d/1nGQdw9TwiWjtppB7dQg6Ay0tGeBkoveT/view?usp=sharing"},
+          {nome:"Colegiado do Curso de Eventos", url:"https://drive.google.com/file/d/1NMe87u4aaCW9UbhXBI6wA1S_K_yu3EVe/view?usp=sharing"},
+        ]},
+        { titulo:"Técnico em Eletrônica", itens:[
+          {nome:"PPC e PUDs do Curso de Eletrônica", url:"https://drive.google.com/file/d/1yZr-LAUuoQ-Ysra597Oz5VHEd8OJjrmu/view?usp=sharing"},
+          {nome:"Colegiado do Curso de Eletrônica", url:"https://drive.google.com/file/d/1BoMeGqdG99OPJssLOZkszvWF9vhbQC8q/view?usp=sharing"},
+        ]},
+        { titulo:"Os dois cursos", itens:[
+          {nome:"Matriz de Equivalência Eventos/Eletrônica", url:"https://docs.google.com/spreadsheets/d/1HQ2LCellb4QjMbS21tU-2aoXdgdxcdKy/edit?usp=sharing&ouid=115623817606278005360&rtpof=true&sd=true"},
+        ]},
+      ]},
+      { id:"b-institucionais", titulo:"🏛️ Documentos Institucionais", grupos:[
+        { itens:[
+          {nome:"Regulamento de Organização Didática (ROD)", url:"https://drive.google.com/file/d/1k2AUJOMl-86nSj3jMOIao0F33LeL6fcF/view?usp=sharing"},
+          {nome:"Regulamentação das Atividades Docentes (RAD)", url:"https://drive.google.com/file/d/14pMZjjbTwYTvkULYdQUthVugkYrNPNz_/view?usp=sharing"},
+          {nome:"Regulamento do Conselho de Classe", url:"https://drive.google.com/file/d/13r_zcNZNKvUuWd8Bpcbd9Mfn-Kge2zY6/view?usp=sharing"},
+        ]},
+      ]},
+      { id:"b-pnld", titulo:"📖 PNLD (2026-2029)", desc:"Programa Nacional do Livro e do Material Didático.", grupos:[
+        { itens:[
+          {nome:"Portaria do PNLD", url:"https://drive.google.com/file/d/1Cn9FpVYbDE0oAt-pxmRZCtdDMuS3hLEK/view?usp=sharing"},
+          {nome:"Guia do PNLD", url:"https://drive.google.com/file/d/1JOdsRH0tZabJMgwqBG8FbEWbS5m41vAD/view?usp=sharing"},
+          {nome:"Ata da Escolha dos Livros", url:"https://drive.google.com/file/d/1WnZBDr4-31dGy-UQpNsR3zduR5S4VXH8/view?usp=sharing"},
+        ]},
+      ], figuras:[
+        {src:"img/pnld.jpg", titulo:"PNLD – Programa Nacional do Livro e do Material Didático"},
+      ]},
+    ]},
+];
+
+// Endereços antigos que abrem a aba nova (ceb.html#acompanhamento etc.)
+const APELIDOS = {acompanhamento:"saida", cursos:"documentos", pnld:"documentos", extracurriculares:"pei",
+  reposicao:"regulamento", enem:"atividades", coi:"atividades", feira:"atividades", visitas:"atividades"};
+
+// Cores: forte (título/borda), claro (fundo), medio (passar o mouse), linha (contorno)
+const CORES = {
+  verde:    {forte:"#1f7a34", claro:"#eef8f0", medio:"#dcf0e0", linha:"#cfe7d4"},
+  azul:     {forte:"#1f6fb2", claro:"#eef5fc", medio:"#dcebf8", linha:"#cfe1f3"},
+  laranja:  {forte:"#c46a12", claro:"#fff5ea", medio:"#ffe8cf", linha:"#f6dcc0"},
+  roxo:     {forte:"#7a4fb5", claro:"#f5f0fc", medio:"#e9dff8", linha:"#e0d4f2"},
+  verdeagua:{forte:"#0f7f86", claro:"#ecf8f8", medio:"#d6f0f1", linha:"#c8e7e8"},
+  rosa:     {forte:"#a83c5a", claro:"#fcf0f3", medio:"#f8dfe6", linha:"#f0d2db"},
+  cinza:    {forte:"#5b6470", claro:"#f4f6f8", medio:"#e6eaee", linha:"#dde2e7"},
+};
+
+// ============================================================
+// Daqui para baixo é o funcionamento da página (não precisa mexer)
+// ============================================================
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const semAcento = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+function tipoDe(url, figura){
+  if (figura) return ["🖼️","Fluxo (figura)"];
+  if (!url) return ["⏳","Em breve"];
+  if (url.includes("spreadsheets")) return ["📊","Planilha"];
+  if (url.includes("/document/")) return ["📝","Documento"];
+  if (url.includes("presentation")) return ["📽️","Apresentação"];
+  if (url.includes("forms")) return ["📋","Formulário"];
+  if (url.includes("drive/folders")) return ["🗂️","Pasta"];
+  if (url.includes("drive.google.com/file")) return ["📄","Arquivo (PDF)"];
+  if (url.includes("appsheet")) return ["📱","Aplicativo"];
+  if (url.includes("claude.ai/artifact")) return ["🧮","Ferramenta on-line"];
+  if (url.includes("script.google")) return ["⚙️","Sistema"];
+  return ["🔗","Página"];
+}
+
+function cardHTML(i){
+  const [ic, tipo] = tipoDe(i.url, i.figura);
+  const corpo = `<span class="ic">${ic}</span><span><div class="nome">${esc(i.nome)}</div><div class="tipo">${tipo}</div></span>`;
+  if (i.figura) return `<a class="card" href="${esc(i.figura)}" data-figura="${esc(i.figura)}" data-tit="${esc(i.nome)}">${corpo}</a>`;
+  return i.url
+    ? `<a class="card${i.destaque ? " destaque" : ""}" href="${esc(i.url)}" target="_blank" rel="noopener">${corpo}</a>`
+    : `<div class="card" title="Ainda sem arquivo">${corpo}</div>`;
+}
+
+function corDe(el, cor){
+  Object.entries(CORES[cor] || CORES.verde).forEach(([k,v]) => el.style.setProperty("--"+k, v));
+}
+
+function blocoHTML(b){
+  let h = `<div class="bloco" id="${esc(b.id)}"><h3>${esc(b.titulo)}</h3>` + (b.desc ? `<p class="desc">${esc(b.desc)}</p>` : "");
+  let itens = "";
+  b.grupos.forEach(g => {
+    if (g.titulo) itens += `<h4>${esc(g.titulo)}</h4>`;
+    itens += `<div class="grade" style="margin-top:${g.titulo ? 0 : 10}px">${g.itens.map(cardHTML).join("")}</div>`;
+  });
+  const figs = (b.figuras || []).map(f =>
+    `<figure data-src="${esc(f.src)}" data-tit="${esc(f.titulo)}"><img src="${esc(f.src)}" alt="${esc(f.titulo)}" loading="lazy">
+     <figcaption><b>${esc(f.titulo)}</b><span>🔍 Ampliar</span></figcaption></figure>`);
+  if (b.pdf) figs.push(`<div class="pdf"><iframe src="${esc(b.pdf.src)}" title="${esc(b.pdf.titulo)}" loading="lazy"></iframe><div>${esc(b.pdf.titulo)}</div></div>`);
+  h += figs.length
+    ? `<div class="corpo com-fig"><div>${itens}</div><div class="figuras">${figs.join("")}</div></div>`
+    : `<div class="corpo">${itens}</div>`;
+  return h + `</div>`;
+}
+
+const abas = document.getElementById("abas");
+const conteudo = document.getElementById("conteudo");
+let atual = null;
+
+ABAS.forEach((a, n) => {
+  const b = document.createElement("button");
+  b.className = "aba"; b.dataset.id = a.id;
+  b.innerHTML = `<span class="num">${n + 1}</span><span>${a.icone} ${esc(a.titulo)}</span>`;
+  corDe(b, a.cor);
+  b.onclick = () => { mostrar(a.id); history.replaceState(null, "", "#" + a.id); };
+  abas.appendChild(b);
+});
+
+function mostrar(id){
+  id = APELIDOS[id] || id;
+  const a = ABAS.find(x => x.id === id) || ABAS[0];
+  atual = a.id;
+  document.querySelectorAll(".aba").forEach(b => b.classList.toggle("ativa", b.dataset.id === a.id));
+  const p = document.createElement("section");
+  p.className = "painel"; corDe(p, a.cor);
+  let h = `<h2>${a.icone} ${esc(a.titulo)}</h2><p class="intro">${esc(a.intro)}</p>`;
+  if (a.blocos.length > 1)
+    h += `<div class="indice">Nesta aba: ${a.blocos.map(b => `<a href="#${esc(b.id)}" data-bloco="${esc(b.id)}">${esc(b.titulo)}</a>`).join("")}</div>`;
+  h += a.blocos.map(blocoHTML).join("");
+  p.innerHTML = h;
+  conteudo.replaceChildren(p);
+}
+
+// Índice da aba: rola até o bloco sem trocar de aba
+conteudo.addEventListener("click", e => {
+  const link = e.target.closest("a[data-bloco]");
+  if (!link) return;
+  e.preventDefault();
+  document.getElementById(link.dataset.bloco).scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+// Busca em todas as abas
+document.getElementById("busca").addEventListener("input", e => {
+  const q = semAcento(e.target.value.trim());
+  if (!q){ abas.style.display = ""; mostrar(atual); return; }
+  abas.style.display = "none";
+  const p = document.createElement("section");
+  p.className = "painel"; corDe(p, "cinza");
+  let h = `<h2>Resultados para “${esc(e.target.value.trim())}”</h2>`, total = 0;
+  ABAS.forEach(a => a.blocos.forEach(b => {
+    const itens = b.grupos.flatMap(g => g.itens.map(i => ({...i, g:g.titulo || ""})))
+      .filter(i => semAcento(i.nome + " " + i.g + " " + b.titulo).includes(q));
+    if (!itens.length) return;
+    total += itens.length;
+    const c = CORES[a.cor];
+    h += `<div class="res-sec" style="--forte:${c.forte};--claro:${c.claro};--medio:${c.medio};--linha:${c.linha}">
+          <h4>${a.icone} ${esc(a.titulo)} › ${esc(b.titulo.replace(/^\S+\s/, ""))}</h4><div class="grade">${itens.map(cardHTML).join("")}</div></div>`;
+  }));
+  if (!total) h += `<p class="vazio">Nenhum item encontrado.</p>`;
+  p.innerHTML = h;
+  conteudo.replaceChildren(p);
+});
+
+// Ampliar figuras
+const zoom = document.getElementById("zoom");
+function ampliar(src, tit){
+  document.getElementById("zoom-img").src = src;
+  document.getElementById("zoom-img").alt = tit;
+  document.getElementById("zoom-abrir").href = src;
+  zoom.classList.add("on");
+}
+conteudo.addEventListener("click", e => {
+  const c = e.target.closest("a[data-figura]");
+  if (c){ e.preventDefault(); ampliar(c.dataset.figura, c.dataset.tit); return; }
+  const f = e.target.closest("figure");
+  if (f) ampliar(f.dataset.src, f.dataset.tit);
+});
+const fechar = () => zoom.classList.remove("on");
+document.getElementById("zoom-fechar").onclick = fechar;
+zoom.addEventListener("click", e => { if (e.target === zoom) fechar(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+
+mostrar((location.hash || "").slice(1) || ABAS[0].id);
+window.addEventListener("hashchange", () => mostrar(location.hash.slice(1)));
+</script>
+</body>
+</html>
