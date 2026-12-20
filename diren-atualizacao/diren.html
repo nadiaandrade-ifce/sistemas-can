@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIREN/CAN – Direção de Ensino – IFCE Campus Canindé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<!--
+  COMO ATUALIZAR
+  - Todo o conteúdo está na lista ABAS, no <script> abaixo.
+  - Cada aba tem blocos; cada bloco tem grupos de itens: {nome:"...", url:"..."}.
+    Item ainda sem arquivo: url:"" (aparece como "Em breve").
+  - Figuras ficam na pasta img/ do repositório.
+  - Salve (Commit) e o Google Sites mostra a mudança sozinho.
+
+  COMO INCORPORAR NO GOOGLE SITES
+  - Inserir > Incorporar > Por URL > https://nadiaandrade-ifce.github.io/sistemas-can/diren.html
+  - Abrir direto numa aba: diren.html#docentes, #planejamento, #taes, #setores, #cursos, #externos
+-->
+<style>
+  :root{--texto:#1d2b20;--cinza:#5f6b62;--borda:#dde5df;--verde:#1f7a34}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px}
+
+  /* Cabeçalho */
+  .topo{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,#1f7a34,#2f9e55);color:#fff;border-radius:10px;padding:16px 20px}
+  .topo .perfil{display:flex;flex-direction:column;gap:6px;width:210px;flex:none}
+  .topo .logo{background:#fff;border-radius:8px;padding:6px 10px;display:flex;justify-content:center}
+  .topo .logo img{height:44px;width:auto;display:block}
+  .topo .tit{flex:1 1 auto}
+  @media (max-width:520px){.topo h1{white-space:normal}}
+  .topo h1{margin:0;font-size:clamp(15px,2.3vw,21px);font-weight:700;letter-spacing:.2px;white-space:nowrap}
+  .topo a.mail{display:block;text-align:center;font-size:12.5px;color:#1f7a34;font-weight:600;text-decoration:none;background:#fff;border-radius:8px;padding:6px 8px;white-space:nowrap}
+  .topo a.mail:hover{background:#eef8f0}
+  .topo .resp{margin:6px 0 0;font-size:14px}
+  .topo .resp a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .topo .resp span{opacity:.9}
+  .topo .cursos-nomes{margin:6px 0 0;font-size:13.5px;opacity:.92}
+
+  /* Cursos */
+  .cursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+  .curso{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/5;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .curso img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+  .curso:hover img{transform:scale(1.03)}
+  .curso span{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;color:#fff;font-weight:700;font-size:16px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+  .curso small{display:block;font-weight:400;font-size:12px;opacity:.9}
+
+  /* Estrutura organizacional (organograma) */
+  .org{margin:12px 0 0;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#141a36 0%,#1b1438 55%,#22123a 100%);box-shadow:0 1px 4px rgba(0,0,0,.18);font-family:"Roboto Condensed","Arial Narrow",Roboto,Arial,sans-serif;color:#e9e6f2}
+  .org-topo{display:block;width:100%;height:200px;object-fit:cover;object-position:50% 62%}
+  .org-corpo{padding:0 12px 12px}
+  .org-barra{height:3px;margin:0 6%;background:linear-gradient(90deg,#4f8fe8,#4fbf6a,#f08a3c,#e0567a,#9c6be0,#f0c75e);box-shadow:0 0 8px rgba(255,255,255,.35);border-radius:2px}
+  .org-linha{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,2.5fr);gap:8px;align-items:start}
+  .org-col{display:flex;flex-direction:column;align-items:center;min-width:0}
+  .org-col.org-coord{align-self:stretch}
+  .org-coord .org-cursos{flex:1}
+  .org-caixa{display:flex;flex-direction:column;justify-content:center;min-height:168px}
+  .org-pills.lado{flex-wrap:nowrap;gap:3px}
+  .org-pills.lado span{font-size:10.5px;padding:2px 4px}
+  .org-col::before{content:"";width:3px;height:12px;background:var(--c);box-shadow:0 0 8px var(--c)}
+  .org-cab{display:block;width:100%;text-align:center;text-decoration:none;color:#fff;font-weight:700;font-size:13.5px;letter-spacing:.3px;padding:6px 4px;border-radius:7px;background:linear-gradient(180deg,var(--c),var(--c2));box-shadow:0 0 8px var(--c),inset 0 1px 0 rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.35);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .15s,filter .15s}
+  .org-cab:hover,.org-cab:focus{transform:translateY(-1px);filter:brightness(1.12);outline:none}
+  .org-caixa{width:100%;margin-top:6px;border:1.5px solid rgba(160,180,230,.5);border-radius:9px;background:rgba(10,14,36,.72);padding:8px 5px;text-align:center}
+  .org-lider{width:50px;height:50px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#f3eefc;background:radial-gradient(circle at 50% 35%,#3a3f78,#1c1f45);border:2.5px solid #c9a27a;box-shadow:0 0 8px var(--c)}
+  .org-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+  .org-pills span{font-size:11.5px;font-weight:600;padding:2px 6px;border-radius:5px;color:#eef;background:linear-gradient(180deg,var(--p),var(--p2));border:1px solid rgba(255,255,255,.22);line-height:1.3}
+  .org-pills small{font-size:10px;font-weight:400;opacity:.85}
+  .org-cursos{width:100%;margin-top:6px;flex:1;border:1.5px solid rgba(240,199,94,.55);border-radius:9px;background:rgba(10,14,36,.72);padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+  a.org-curso{display:block;text-decoration:none;color:#fff;border-radius:6px;padding:3px 6px;background:linear-gradient(180deg,#6b5216,#45350c);border:1.5px solid #f5d06a;box-shadow:0 0 6px rgba(245,208,106,.55),inset 0 0 0 1px rgba(0,0,0,.25);min-width:0;transition:filter .15s,box-shadow .15s}
+  a.org-curso:hover,a.org-curso:focus{filter:brightness(1.3);box-shadow:0 0 10px rgba(255,224,130,.9);outline:none}
+  a.org-curso b{display:block;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  a.org-curso small{display:block;font-size:10.5px;color:#f3e3b5;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .org-coord-cab{width:100%}
+  .org-cursos-lado{display:none}
+  .org-dica{margin:8px 0 0;text-align:center;font-size:12px;color:#cfcbe0;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+  @media (max-width:860px){
+    .org-linha{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .org-col.org-coord{display:contents}
+    .org-col.org-coord::before{display:none}
+    .org-coord-cab{display:flex;flex-direction:column;align-items:center;align-self:stretch;min-width:0}
+    .org-coord-cab::before{content:"";width:3px;height:12px;background:#f0c75e;box-shadow:0 0 8px #f0c75e}
+    .org-cursos-lado{width:100%;margin-top:6px;border:1.5px solid #f0c75e;border-bottom:0;border-radius:9px 9px 0 0;background:#0c1028;padding:6px;flex-direction:column;gap:6px;box-sizing:border-box;position:relative}
+    .org-cursos-lado::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-10px;height:11px;background:#0c1028;border-left:1.5px solid #f0c75e;border-right:1.5px solid #f0c75e;z-index:2}
+    .org-cursos-lado a.org-curso{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;padding:1px 6px;min-height:0}
+    .org-cursos-lado a.org-curso b{font-size:11.5px}
+    .org-cursos-lado a.org-curso small{font-size:10px}
+    .org-cursos-lado.so{border-bottom:1.5px solid #f0c75e;border-radius:9px;padding-bottom:6px}
+    .org-cursos-lado.so::after{display:none}
+    .org-cursos{grid-column:1/-1;margin-top:0;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid #f0c75e;border-top-right-radius:0;background:#0c1028;padding:8px;gap:8px;align-content:stretch}
+    .org-cursos a.org-curso{display:flex;flex-direction:column;justify-content:center}
+  }
+  @media (max-width:480px){.org-coord-cab .org-cab{font-size:11px;letter-spacing:0}.org-linha{grid-template-columns:repeat(2,minmax(0,1fr))}.org-cursos{grid-template-columns:repeat(2,minmax(0,1fr))}.org-topo{height:auto}}
+
+  /* Acesso rápido */
+  .rapido{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px}
+  .rapido a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;border-radius:12px;padding:13px 16px;font-weight:700;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:transform .15s,filter .15s}
+  .rapido a:hover{transform:translateY(-1px);filter:brightness(1.07)}
+  .rapido a .ic{font-size:26px}
+  .rapido a small{display:block;font-weight:400;font-size:12.5px;opacity:.92}
+  .r-saida{background:linear-gradient(135deg,#b4540c,#e07b1a)}
+  .r-acomp{background:linear-gradient(135deg,#1f6fb2,#3b8fd6)}
+  .r-horario{background:linear-gradient(135deg,#1f7a34,#2f9e55)}
+  .r-extra{background:linear-gradient(135deg,#7a4fb5,#9a72d1)}
+
+  /* Busca e abas */
+  .busca{width:100%;padding:10px 14px;font-size:15px;border:1px solid var(--borda);border-radius:8px;margin:0 0 12px}
+  .busca:focus{outline:2px solid var(--verde);border-color:var(--verde)}
+  .abas{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;margin-bottom:14px}
+  .aba{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--linha);background:var(--claro);color:var(--forte);font:600 13.5px "Segoe UI",Roboto,Arial,sans-serif;padding:10px 12px;border-radius:10px;cursor:pointer;line-height:1.25}
+  .aba .num{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#fff;border:1px solid var(--linha)}
+  .aba:hover{background:var(--medio)}
+  .aba.ativa{background:var(--forte);border-color:var(--forte);color:#fff}
+  .aba.ativa .num{background:rgba(255,255,255,.2);border-color:transparent;color:#fff}
+
+  /* Painel da aba */
+  .painel{border:1px solid var(--linha);border-top:4px solid var(--forte);border-radius:12px;padding:16px 18px;background:#fff}
+  .painel > h2{margin:0 0 4px;font-size:20px;color:var(--forte)}
+  .painel > .intro{margin:0 0 10px;font-size:14px;color:var(--cinza)}
+  .indice{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;font-size:13px;color:var(--cinza);align-items:center}
+  .indice a{text-decoration:none;color:var(--forte);background:var(--claro);border:1px solid var(--linha);border-radius:16px;padding:4px 10px;font-weight:600}
+  .indice a:hover{background:var(--medio)}
+  .bloco{margin-top:20px;scroll-margin-top:10px}
+  .bloco h3{margin:0;font-size:16px;color:var(--forte);padding-bottom:6px;border-bottom:2px solid var(--forte);letter-spacing:.2px}
+  .bloco .desc{margin:6px 0 4px;font-size:13.5px;color:var(--cinza)}
+  h4{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--cinza);margin:12px 0 7px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px}
+  a.card,div.card{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--texto);border:1px solid var(--linha);border-left:4px solid var(--forte);border-radius:8px;padding:10px 12px;background:var(--claro);transition:background .15s,box-shadow .15s,transform .15s}
+  a.card:hover,a.card:focus{background:var(--medio);box-shadow:0 2px 8px rgba(0,0,0,.08);transform:translateY(-1px);outline:none}
+  a.card.destaque{border-width:2px;border-left-width:6px;background:#fff}
+  div.card{opacity:.6;border-left-style:dashed}
+  div.card.pessoa{opacity:1;border-left-style:solid}
+  .card .ic{font-size:18px;line-height:1.2}
+  .nome{font-weight:600;font-size:14px;line-height:1.3}
+  .tipo{font-size:12px;color:var(--cinza);margin-top:2px}
+
+  .topo-linha{flex-wrap:nowrap;gap:16px;padding:10px 16px}
+  .topo-linha .logo img{height:34px}
+  .topo-linha h1{flex:1;white-space:nowrap}
+  .topo-linha a.mail{display:inline-block;width:auto;padding:7px 14px;border-radius:20px}
+  @media (max-width:640px){.topo-linha{flex-wrap:wrap}.topo-linha h1{white-space:normal}}
+
+  .r-pitrit{background:linear-gradient(135deg,#0f7f86,#23a3a8)}
+  .r-afast{background:linear-gradient(135deg,#a83c5a,#d0607f)}
+  .rapido{grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:8px}
+  @media (max-width:900px){.rapido{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+  @media (max-width:520px){.rapido{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+  .rapido a{padding:11px 10px;font-size:13.5px;gap:8px;line-height:1.2}
+  .rapido a .ic{font-size:22px}
+
+  /* Equipe, avisos e cursos */
+  .equipe{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;margin:10px 0 4px;padding:10px 12px;background:#fafbfa;border:1px solid var(--borda);border-radius:8px}
+  .equipe div{font-size:13px;line-height:1.35}
+  .equipe b{font-weight:600}
+  .equipe span{color:var(--cinza)}
+  .itens-texto{margin:10px 0 0;font-size:13px;color:var(--cinza)}
+  .itens-texto b{color:var(--texto);font-weight:600}
+  .aviso{margin:10px 0 4px;border:1px solid #f3d9a4;border-left:4px solid #e0a412;background:#fff8e6;border-radius:8px;padding:10px 14px}
+  .aviso h5{margin:0 0 6px;font-size:13.5px;color:#8a5a00}
+  .aviso ul{margin:0;padding-left:18px;font-size:13px;line-height:1.45}
+  .cursos-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}
+  .curso-card{display:block;text-decoration:none;color:var(--texto);border:1px solid var(--linha);border-radius:10px;overflow:hidden;background:#fff;transition:box-shadow .15s,transform .15s}
+  .curso-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.1);transform:translateY(-1px)}
+  .curso-card img{width:100%;height:110px;object-fit:cover;display:block}
+  .curso-card div{padding:8px 10px;border-top:3px solid var(--forte)}
+  .curso-card b{display:block;font-size:14px;color:var(--forte)}
+  .curso-card small{display:block;font-size:12px;color:var(--cinza);line-height:1.3;margin-top:2px}
+
+  #b-cti figure img{height:300px}
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
+  /* Figuras */
+  .corpo.com-fig{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+  .corpo.com-fig .grade{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .figuras{display:grid;gap:10px;margin-top:10px}
+  @media (max-width:760px){.corpo.com-fig{grid-template-columns:1fr}}
+  figure{margin:0;border:1px solid var(--linha);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
+  figure img{width:100%;height:190px;object-fit:contain;display:block;background:#fff}
+  figcaption{font-size:13px;padding:8px 12px;color:var(--cinza);border-top:1px solid var(--linha);display:flex;justify-content:space-between;gap:8px}
+  figcaption b{color:var(--texto);font-weight:600}
+  .pdf{border:1px solid var(--linha);border-radius:10px;overflow:hidden;background:#fff}
+  .pdf iframe{width:100%;height:230px;border:0;display:block}
+  .pdf div{font-size:13px;padding:8px 12px;color:var(--cinza);border-top:1px solid var(--linha)}
+
+  /* Busca */
+  .res-sec{margin-bottom:14px}
+  .res-sec h4{margin:0 0 7px;font-size:13px;color:var(--forte)}
+  .vazio{color:var(--cinza);font-size:14px}
+
+  /* Ampliar figura */
+  .zoom{position:fixed;inset:0;background:rgba(15,20,17,.9);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px;z-index:10}
+  .zoom.on{display:flex}
+  .zoom img{max-width:100%;max-height:calc(100% - 50px);border-radius:6px;background:#fff}
+  .zoom .acoes{margin-top:10px;display:flex;gap:10px}
+  .zoom button,.zoom a{font:600 13px "Segoe UI",Roboto,Arial,sans-serif;border:0;border-radius:20px;padding:8px 14px;cursor:pointer;background:#fff;color:#1d2b20;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo topo-linha">
+    <div class="logo"><img src="img/logo-ifce.png" alt="Instituto Federal do Ceará – Campus Canindé"></div>
+    <h1>Direção de Ensino (DIREN-CAN)</h1>
+    <a class="mail" href="mailto:diren.caninde@ifce.edu.br" target="_blank" rel="noopener">✉ diren.caninde@ifce.edu.br</a>
+  </header>
+
+  <!-- ORGANOGRAMA: para mudar nomes, edite aqui. Para mudar um curso, edite a lista COORDENACOES no script. -->
+  <section class="org" aria-label="Estrutura organizacional da DIREN">
+    <img class="org-topo" src="img/estrutura-topo.jpg" alt="Estrutura Organizacional da DIREN – Direção de Ensino">
+    <div class="org-corpo">
+      <div class="org-barra"></div>
+      <div class="org-linha">
+        <div class="org-col" style="--c:#4f8fe8;--c2:#2d5aa8;--p:#2e4e86;--p2:#1f3560">
+          <a class="org-cab" href="#b-cca" data-ir="setores:b-cca" title="Abrir CCA">CCA</a>
+          <div class="org-caixa"><div class="org-lider">Mauro</div>
+            <div class="org-pills"><span>Jonas</span><span>Raquel</span></div></div>
+        </div>
+        <div class="org-col" style="--c:#4fbf6a;--c2:#2c7f40;--p:#2f6b3b;--p2:#1f4a28">
+          <a class="org-cab" href="#b-cae" data-ir="setores:b-cae" title="Abrir CAE">CAE</a>
+          <div class="org-caixa"><div class="org-lider">Kelma</div>
+            <div class="org-pills"><span>Jessica</span><span>Gessyka</span><span>Virgínia</span><span>Hélia</span><span>Ednaria</span></div></div>
+        </div>
+        <div class="org-col" style="--c:#f08a3c;--c2:#b2541a;--p:#8a4a1e;--p2:#5e3010">
+          <a class="org-cab" href="#b-ctp" data-ir="setores:b-ctp" title="Abrir CTP">CTP</a>
+          <div class="org-caixa"><div class="org-lider">Valmir</div>
+            <div class="org-pills"><span>Isabel</span><span>Rodrigo</span><span>Manoel</span></div></div>
+        </div>
+        <div class="org-col" style="--c:#e0567a;--c2:#9c2848;--p:#7a2238;--p2:#521626">
+          <a class="org-cab" href="#b-bib" data-ir="setores:b-bib" title="Abrir Biblioteca">BIBLIOTECA</a>
+          <div class="org-caixa"><div class="org-lider">Maria</div>
+            <div class="org-pills"><span>Katiane</span><span>Moreira</span><span>Renato</span></div></div>
+        </div>
+        <div class="org-col org-lab" style="--c:#9c6be0;--c2:#6236a6;--p:#55357e;--p2:#3a2358">
+          <a class="org-cab" href="#b-lab" data-ir="setores:b-lab" title="Abrir Laboratórios">LABORATÓRIOS</a>
+          <div class="org-caixa"><div class="org-lider" style="font-size:11px">Téc. Lab</div>
+            <div class="org-pills lado"><span>Juvenildo<br><small>Informática</small></span><span>Evangelista<br><small>Química</small></span></div></div>
+        </div>
+        <div class="org-col org-coord" style="--c:#f0c75e;--c2:#b08a26">
+          <div class="org-coord-cab">
+            <a class="org-cab" href="#cursos" data-ir="cursos:b-cursos" title="Abrir Portais dos Cursos" style="color:#2b2006">COORDENAÇÕES DE CURSO</a>
+            <div class="org-cursos-lado" id="org-cursos-lado"></div>
+          </div>
+          <div class="org-cursos" id="org-cursos"></div>
+        </div>
+      </div>
+      <p class="org-dica">👆 Clique em um setor para ver a equipe e os links · ✉ Clique em um curso para enviar e-mail à coordenação</p>
+    </div>
+  </section>
+
+  <!-- Acesso rápido: o que mais se usa no dia a dia -->
+  <div class="rapido">
+    <a class="r-pitrit" href="https://proposta-completa.vercel.app" target="_blank" rel="noopener">
+      <span class="ic">📋</span><span>Sistema PITRIT<small>PIT/RIT e atendimento</small></span></a>
+    <a class="r-horario" href="https://nadiaandrade-ifce.github.io/calendario/" target="_blank" rel="noopener">
+      <span class="ic">📅</span><span>Calendários Letivos<small>Sistema de criação</small></span></a>
+    <a class="r-extra" href="https://script.google.com/a/macros/ifce.edu.br/s/AKfycbwiQqYETtme9IouZ9Pk88Pu1TzJSVVPjWEuuIUytuaOPWYRlQ9qertf26cfqzHwShID/exec" target="_blank" rel="noopener">
+      <span class="ic">👥</span><span>Lotação do Semestre<small>Para as coordenações</small></span></a>
+    <a class="r-acomp" href="https://nadiaandrade-ifce.github.io/ifce-horarios-integrado/painel-horarios.html" target="_blank" rel="noopener">
+      <span class="ic">🕒</span><span>Horários e Mapa de Salas<small>Sistema integrado</small></span></a>
+    <a class="r-saida" href="https://script.google.com/a/macros/ifce.edu.br/s/AKfycbwZvLiXnhBvuoWSrkSfkBqDery6O8MSJldMw4NSj-xSPkByXdunCNvVm5HR5KGfKxsUHw/exec" target="_blank" rel="noopener">
+      <span class="ic">🏛️</span><span>Atribuições dos Setores<small>Painel – IFCE CAN</small></span></a>
+    <a class="r-afast" href="https://www.appsheet.com/start/1bd9f15f-55a1-427c-9ad3-b50cd2e9f0ae" target="_blank" rel="noopener">
+      <span class="ic">✈️</span><span>Afastamento Docente<small>Capacitação</small></span></a>
+  </div>
+
+  <input class="busca" id="busca" type="search" placeholder="🔍 Buscar em todas as abas: sistema, aplicativo, painel, documento…" aria-label="Buscar">
+  <nav class="abas" id="abas"></nav>
+  <main id="conteudo"></main>
+</div>
+
+<div class="zoom" id="zoom" role="dialog" aria-modal="true">
+  <img id="zoom-img" alt="">
+  <div class="acoes">
+    <a id="zoom-abrir" href="#" target="_blank" rel="noopener">Abrir em tamanho real ↗</a>
+    <button id="zoom-fechar">Fechar ✕</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CONTEÚDO DA PÁGINA – edite aqui
+// Cada ABA tem BLOCOS; cada bloco tem GRUPOS de itens {nome, url}.
+// ============================================================
+const ABAS = [
+
+  // ---------------------------------------------------------- 1
+  { id:"docentes", icone:"👩‍🏫", titulo:"Docentes", cor:"azul",
+    intro:"PIT/RIT, consultas às normas, afastamento para capacitação e registro de eventos.",
+    blocos:[
+      { id:"b-pitrit", titulo:"📋 PIT/RIT", desc:"Envie o PIT/RIT pelo SEI seguindo o fluxograma. Acompanhe o seu processo no app e no painel.", grupos:[
+        { itens:[
+          {nome:"Sistema Automatizado de PITRIT & Publicização de Horários de Aulas/Atendimento a Alunos", url:"https://proposta-completa.vercel.app", destaque:true},
+          {nome:"Vídeo Tutorial PITRIT", url:"https://youtu.be/W-STP9rAv5Y?si=j3YkTDuRYjI6mMmz"},
+          {nome:"Tramitação do Processo PIT/RIT", url:"https://codepen.io/Nadia-Ferreira/full/ByLxBYa"},
+          {nome:"Guia Prático PIT/RIT", url:"https://codepen.io/Nadia-Ferreira/full/pvEVzmw"},
+          {nome:"App de Acompanhamento Pit/Rit via login por Email", url:"https://www.appsheet.com/start/51592723-f634-443d-a256-19511866900b"},
+          {nome:"Painel de Pit/Rit Publicizado no Site do Campus", url:"https://lookerstudio.google.com/reporting/2e0f66ec-252f-4c91-a5b4-bd938ab27982"},
+          {nome:"Fluxograma PIT/RIT – Docentes", figura:"img/fluxo-pitrit.jpg"},
+        ]},
+      ], aviso:{titulo:"💡 Avisos importantes", itens:[
+          "<b>Prazo máximo:</b> o envio deve respeitar a data limite do calendário acadêmico vigente. Não deixe para a última hora!",
+          "<b>Preenchimento:</b> não marque apenas um “X” nos campos. Detalhe as atividades, especificando cursos, disciplinas e orientações.",
+          "<b>Revisão da carga:</b> a soma da carga horária no quadro-resumo deve ser compatível com o seu regime de trabalho.",
+      ]}, figuras:[
+        {src:"img/fluxo-pitrit.jpg", titulo:"Fluxograma PIT/RIT – Etapas de tramitação no SEI"},
+      ]},
+      { id:"b-consultas", titulo:"🔎 Consultas às normas", desc:"Pergunte ou busque por palavra-chave e veja a resposta com artigo e página.", grupos:[
+        { itens:[
+          {nome:"Sistema de Consulta ao RAD", url:"https://claude.ai/artifact/AmQ24H1Ph1sWyPx5hSzvJM"},
+          {nome:"Sistema de Consulta aos Horários", url:"https://claude.ai/artifact/SMp4cpTf1WTGThBAET4s3E"},
+        ]},
+      ]},
+      { id:"b-afast", titulo:"✈️ Afastamentos e eventos", grupos:[
+        { itens:[
+          {nome:"App de Afastamento dos Docentes para Capacitação (3 meses)", url:"https://www.appsheet.com/start/1bd9f15f-55a1-427c-9ad3-b50cd2e9f0ae"},
+          {nome:"App de Registro dos Eventos do Campus", url:"https://www.appsheet.com/start/23cf2adb-efca-460c-8319-f9846f285bdc"},
+        ]},
+      ]},
+    ]},
+
+  // ---------------------------------------------------------- 2
+  { id:"planejamento", icone:"🗓️", titulo:"Planejamento Acadêmico", cor:"verdeagua",
+    intro:"Calendários letivos, horários, mapa de salas, lotação do semestre e espaços de ensino.",
+    blocos:[
+      { id:"b-calendario", titulo:"📅 Calendários letivos", grupos:[
+        { itens:[
+          {nome:"Sistema para Criação dos Calendários Letivos", url:"https://nadiaandrade-ifce.github.io/calendario/", destaque:true},
+        ]},
+      ]},
+      { id:"b-horarios", titulo:"🕒 Horários e mapa de salas", desc:"Use o sistema integrado e, se tiver dúvida, veja o fluxo, o vídeo e os guias passo a passo.", grupos:[
+        { itens:[
+          {nome:"Sistema Integrado para Horários e Mapa de Salas", url:"https://nadiaandrade-ifce.github.io/ifce-horarios-integrado/painel-horarios.html", destaque:true},
+          {nome:"Fluxo de Criação dos Horários/Mapa de Salas", url:"https://codepen.io/Nadia-Ferreira/full/KwavrZL"},
+          {nome:"Vídeo com Tutorial para Criação dos Horários/Mapa de Salas", url:"https://youtu.be/cmLh1IG0qR0?si=C4jhJ3JqTX4L9GZ-"},
+          {nome:"Como montar os horários!", url:"https://claude.ai/artifact/JD2w3eVPwCai9kTCTTgJX7"},
+          {nome:"Como montar os Mapas de Sala!", url:"https://claude.ai/artifact/D1CXgkAU1ruwtp3GebGVMs"},
+        ]},
+      ]},
+      { id:"b-lotacao", titulo:"👥 Lotação e espaços", grupos:[
+        { itens:[
+          {nome:"Sistema para Criação da Lotação do Semestre pelos Coordenadores", url:"https://script.google.com/a/macros/ifce.edu.br/s/AKfycbwiQqYETtme9IouZ9Pk88Pu1TzJSVVPjWEuuIUytuaOPWYRlQ9qertf26cfqzHwShID/exec"},
+          {nome:"Mapeamento dos Espaços do Ensino (Salas e Laboratórios)", url:"https://docs.google.com/document/d/1Rr-lYxmOsOiUqngXTvh_2lvJcl7c3-Flb9y4oT2aKjI/edit?usp=sharing"},
+        ]},
+      ]},
+    ]},
+
+  // ---------------------------------------------------------- 3
+  { id:"taes", icone:"🧑‍💼", titulo:"TAES", cor:"roxo",
+    intro:"Técnicos administrativos em educação: afastamentos, PGD e atribuições dos setores.",
+    blocos:[
+      { id:"b-taes", titulo:"🧑‍💼 Acompanhamento dos TAES", grupos:[
+        { itens:[
+          {nome:"App de Acompanhamento de Afastamentos TAES (DIREN)", url:"https://www.appsheet.com/start/d17180bf-a337-4c57-8853-4868f63a1c1d"},
+          {nome:"Painel de PGD dos TAES para Publicização (DIREN)", url:"https://lookerstudio.google.com/reporting/a0af9319-af45-4764-932f-6eb04f52ee19"},
+          {nome:"Painel de Atribuições dos Setores – IFCE – CAN (Res. CONSUP/IFCE nº 005/2017)", url:"https://script.google.com/a/macros/ifce.edu.br/s/AKfycbwZvLiXnhBvuoWSrkSfkBqDery6O8MSJldMw4NSj-xSPkByXdunCNvVm5HR5KGfKxsUHw/exec"},
+        ]},
+      ]},
+    ]},
+
+  // ---------------------------------------------------------- 4
+  { id:"setores", icone:"🏫", titulo:"Setores da DIREN", cor:"laranja",
+    intro:"Equipes, aplicativos e documentos de cada setor ligado à Direção de Ensino.",
+    blocos:[
+      { id:"b-cae", titulo:"🤝 CAE – Coordenação de Assistência Estudantil",
+        desc:"Psicologia, Enfermagem, Nutrição, Assistência Social, solicitação de auxílios e organização de visitas técnicas.",
+        equipe:[
+          {nome:"Kelma de Freitas Felipe", cargo:"Assistente Social – Coordenadora da CAE"},
+          {nome:"Ana Virginia de Sousa Rocha", cargo:"Assistente de Aluno"},
+          {nome:"Antonia Edinaria da Silva", cargo:"Técnica em Enfermagem"},
+          {nome:"Gessyka de Sousa Silva", cargo:"Psicóloga"},
+          {nome:"Helia Maria Nunes de Lima", cargo:"Enfermeira"},
+          {nome:"Jessica de Holanda Laurindo", cargo:"Nutricionista"},
+        ],
+        grupos:[
+        { itens:[
+          {nome:"Aplicativo – Tipificações de Acompanhamento Setorial", url:"https://www.appsheet.com/start/0b01987e-1e03-44a2-bdeb-9aab435f05da"},
+        ]},
+      ]},
+      { id:"b-ctp", titulo:"📚 CTP – Coordenação Técnico Pedagógica",
+        desc:"Plano de ação do setor e acompanhamento dos alunos do Ensino Médio.",
+        equipe:[
+          {nome:"Valmir Arruda de Sousa Neto", cargo:"Coordenador"},
+          {nome:"Rodrigo Santos Cruz", cargo:"Técnico em Assuntos Educacionais"},
+          {nome:"Maria Izabel Pereira", cargo:"Pedagoga"},
+          {nome:"Manoel Oliveira do Nascimento", cargo:"Técnico em Assuntos Educacionais"},
+        ],
+        grupos:[
+        { itens:[
+          {nome:"Plano de Ação do Setor – Eixos Estratégicos 2026", figura:"img/ctp-plano-acao.jpg"},
+          {nome:"Fluxo de Registro e Acompanhamento de Observações (Ensino Médio)", figura:"img/fluxo-acompanhamento.jpg"},
+        ]},
+      ], figuras:[
+        {src:"img/ctp-plano-acao.jpg", titulo:"Planilha de Trabalho CTP – Eixos Estratégicos 2026"},
+        {src:"img/fluxo-acompanhamento.jpg", titulo:"Acompanhamento – Ensino Médio"},
+      ]},
+      { id:"b-cca", titulo:"🗂️ CCA – Coordenação de Controle Acadêmico",
+        equipe:[
+          {nome:"Mauro Cesar Joca Santos", cargo:"Assistente em Administração – Coordenador"},
+          {nome:"Ana Raquel Pereira Moura", cargo:"Auxiliar em Administração"},
+          {nome:"Antonio Jonas Evangelista Ferreira", cargo:"Assistente em Administração"},
+        ],
+        grupos:[
+        { itens:[
+          {nome:"Processos e Fluxogramas da CCA", url:""},
+          {nome:"Matrículas", url:""},
+          {nome:"Solicitações", url:""},
+        ]},
+      ]},
+      { id:"b-lab", titulo:"🧪 Laboratórios",
+        equipe:[
+          {nome:"Evangelista Agostinho dos Santos", cargo:"Laboratório de Química"},
+          {nome:"Antonio Juvenildo Vaz Mendes", cargo:"Laboratório de Informática"},
+        ],
+        grupos:[
+        { titulo:"Regulamentos dos Laboratórios de Ensino", itens:[
+          {nome:"Regulamento do Laboratório Multidisciplinar de Saúde", url:"https://drive.google.com/file/d/1NByEKeQECFWZAtxzHdRkt_eD4LeBqbGA/view?usp=share_link"},
+          {nome:"Regulamento do Laboratório de Práticas Corporais", url:"https://drive.google.com/file/d/1k7-lloNcUdT90Wf9km3X6HOreguKxAYe/view?usp=share_link"},
+          {nome:"Regulamento de Uso da Piscina", url:"https://drive.google.com/file/d/1D3qat0ANRZx5WGBbFuB7x9M7cOxuo0lX/view?usp=share_link"},
+          {nome:"Regulamento da Brinquedoteca", url:"https://drive.google.com/file/d/1XNKxY0xa6rBWHYbQX-ue6p3oGZ3gYmu4/view?usp=share_link"},
+          {nome:"Regulamento PAPERT", url:"https://drive.google.com/file/d/1x-qRDnDi8TWMe4Z8U4s53YXyPWw2ZqXx/view?usp=share_link"},
+          {nome:"Regulamento do Uso da Quadra Poliesportiva", url:"https://drive.google.com/file/d/1LBnfIpJ-64eWYgdR5aAxW4nIn0LXMusZ/view?usp=share_link"},
+          {nome:"Regulamento dos Laboratórios Específicos do Curso de Música", url:"https://drive.google.com/file/d/1hWvY15O3cRWi7NnKnVczpoRYokYR-dI8/view?usp=share_link"},
+          {nome:"Regulamento do Laboratório de Alimentos e Bebidas", url:"https://drive.google.com/file/d/10LR5ACPjoxoqv372cve0sD6e4cVGCSmR/view?usp=share_link"},
+          {nome:"Regulamento dos Laboratórios do Eixo de T.I.", url:"https://drive.google.com/file/d/1iI8BoBvyaPrtCc7EkQhi3cVjcFRZaBBm/view?usp=share_link"},
+          {nome:"Regulamento do Laboratório de Gestão de Turismo", url:"https://drive.google.com/file/d/1QjIOloR_tMuyN5Ab5pPTZE2dU8rD9M0j/view?usp=share_link"},
+          {nome:"Regulamento do Laboratório de Química", url:"https://drive.google.com/file/d/1F3EYnrxbKyHCv6XxBPIYjlvzFc_ZLD5A/view?usp=share_link"},
+        ]},
+      ]},
+      { id:"b-cti", titulo:"💻 Laboratórios – CTI: e-mail institucional do aluno",
+        desc:"Passo a passo da CTI para o aluno criar o e-mail @aluno.ifce.edu.br pelo SUAP. Em caso de dúvida, procure a CTI do campus.",
+        grupos:[
+        { itens:[
+          {nome:"Crie seu e-mail institucional @aluno.ifce.edu.br (passo a passo)", figura:"img/cti-email-aluno.jpg", destaque:true},
+          {nome:"SUAP – acesso ao sistema", url:"https://suap.ifce.edu.br"},
+        ]},
+      ], figuras:[
+        {src:"img/cti-email-aluno.jpg", titulo:"Crie seu e-mail institucional – CTI"},
+      ]},
+      { id:"b-bib", titulo:"📖 Biblioteca",
+        equipe:[
+          {nome:"Maria de Jesus Silva da Nobrega Oliveira", cargo:"Bibliotecária"},
+          {nome:"Jose Nasareno Moreira Araujo", cargo:"Assistente em Administração"},
+          {nome:"Katiane Sampaio de Sousa", cargo:"Auxiliar em Administração"},
+          {nome:"Renato Araújo Matos", cargo:"Auxiliar em Administração"},
+        ],
+        grupos:[]},
+    ]},
+
+  // ---------------------------------------------------------- 5
+  { id:"cursos", icone:"🎓", titulo:"Portais dos Cursos", cor:"verde",
+    intro:"Página institucional de cada curso do campus no portal do IFCE.",
+    blocos:[
+      { id:"b-cursos", titulo:"🎓 Cursos do IFCE Campus Canindé", cursos:[
+        {sigla:"CEB", nome:"Ensino Médio Integrado – Site do CEB", img:"img/curso-ceb.jpg", url:"https://sites.google.com/ifce.edu.br/ceb-can/inicio"},
+        {sigla:"ADS", nome:"Análise e Desenvolvimento de Sistemas", img:"img/curso-ads.jpg", url:"https://portal.ifce.edu.br/cursos/caninde-ads/"},
+        {sigla:"CREDES", nome:"Redes de Computadores", img:"img/curso-credes.jpg", url:"https://portal.ifce.edu.br/cursos/caninde-redes/"},
+        {sigla:"CTINF", nome:"Técnico em Informática", img:"img/curso-ctinf.jpg", url:"https://portal.ifce.edu.br/cursos/caninde-informatica/"},
+        {sigla:"CLP", nome:"Licenciatura em Pedagogia", img:"img/curso-clp.jpg", url:"https://portal.ifce.edu.br/cursos/caninde-pedagogia/"},
+        {sigla:"CLEF", nome:"Licenciatura em Educação Física", img:"img/curso-clef.jpg", url:"https://portal.ifce.edu.br/cursos/caninde-educacao-fisica/"},
+        {sigla:"CLMUS", nome:"Licenciatura em Música", img:"img/curso-clmus.jpg", url:"https://portal.ifce.edu.br/cursos/caninde-musica/"},
+        {sigla:"CLMAT", nome:"Licenciatura em Matemática", img:"img/curso-clmat.jpg", url:"https://portal.ifce.edu.br/cursos/caninde-matematica/"},
+        {sigla:"CGTUR", nome:"Gestão de Turismo", img:"img/curso-cgtur.jpg", url:"https://portal.ifce.edu.br/cursos/caninde-gestao-de-turismo/"},
+      ], grupos:[
+        { titulo:"Técnicos integrados do CEB no portal", itens:[
+          {nome:"Curso Técnico em Eletrônica – Portal do IFCE", url:"https://portal.ifce.edu.br/cursos/caninde-eletronica/"},
+          {nome:"Curso Técnico em Eventos – Portal do IFCE", url:"https://portal.ifce.edu.br/cursos/caninde-eventos/"},
+        ]},
+      ]},
+    ]},
+
+  // ---------------------------------------------------------- 6
+  { id:"externos", icone:"🌐", titulo:"Usuários Externos", cor:"cinza",
+    intro:"Atas de atendimento e acesso aos outros sites do campus.",
+    blocos:[
+      { id:"b-atas", titulo:"📝 Atendimento", grupos:[
+        { itens:[
+          {nome:"Acesso às Atas de Atendimento (ASSDIREN)", url:"https://forms.gle/CW54y3MWGVhumujT7", destaque:true},
+        ]},
+      ]},
+      { id:"b-sites", titulo:"🌐 Sites do campus", grupos:[
+        { itens:[
+          {nome:"Acesso ao Site da Direção Geral (DG/CAN)", url:"https://sites.google.com/ifce.edu.br/dg-ifce-can"},
+          {nome:"Acesso ao Site do Gabinete (GAB/CAN)", url:"https://sites.google.com/ifce.edu.br/gab-can?usp=sharing"},
+          {nome:"Site do CEB – Ensino Médio", url:"https://sites.google.com/ifce.edu.br/ceb-can/inicio"},
+        ]},
+      ]},
+    ]},
+];
+
+// Endereços que abrem uma aba direto (diren.html#pitrit etc.)
+const APELIDOS = {pitrit:"docentes", horarios:"planejamento", calendario:"planejamento", cae:"setores", ctp:"setores", cca:"setores",
+  laboratorios:"setores", cti:"setores", email:"setores", "e-mail":"setores", biblioteca:"setores", atas:"externos"};
+
+// Cores: forte (título/borda), claro (fundo), medio (passar o mouse), linha (contorno)
+const CORES = {
+  verde:    {forte:"#1f7a34", claro:"#eef8f0", medio:"#dcf0e0", linha:"#cfe7d4"},
+  azul:     {forte:"#1f6fb2", claro:"#eef5fc", medio:"#dcebf8", linha:"#cfe1f3"},
+  laranja:  {forte:"#c46a12", claro:"#fff5ea", medio:"#ffe8cf", linha:"#f6dcc0"},
+  roxo:     {forte:"#7a4fb5", claro:"#f5f0fc", medio:"#e9dff8", linha:"#e0d4f2"},
+  verdeagua:{forte:"#0f7f86", claro:"#ecf8f8", medio:"#d6f0f1", linha:"#c8e7e8"},
+  rosa:     {forte:"#a83c5a", claro:"#fcf0f3", medio:"#f8dfe6", linha:"#f0d2db"},
+  cinza:    {forte:"#5b6470", claro:"#f4f6f8", medio:"#e6eaee", linha:"#dde2e7"},
+};
+
+// ============================================================
+// Daqui para baixo é o funcionamento da página (não precisa mexer)
+// ============================================================
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const semAcento = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+function tipoDe(url, figura, pessoa){
+  if (pessoa) return ["👤","Equipe"];
+  if (figura) return ["🖼️","Figura"];
+  if (!url) return ["⏳","Em breve"];
+  if (url.includes("spreadsheets")) return ["📊","Planilha"];
+  if (url.includes("/document/")) return ["📝","Documento"];
+  if (url.includes("presentation")) return ["📽️","Apresentação"];
+  if (url.includes("forms")) return ["📋","Formulário"];
+  if (url.includes("drive/folders")) return ["🗂️","Pasta"];
+  if (url.includes("drive.google.com/file")) return ["📄","Arquivo (PDF)"];
+  if (url.includes("appsheet")) return ["📱","Aplicativo"];
+  if (url.includes("claude.ai/artifact")) return ["🧮","Ferramenta on-line"];
+  if (url.includes("youtu")) return ["🎬","Vídeo"];
+  if (url.includes("lookerstudio")) return ["📈","Painel"];
+  if (url.includes("codepen")) return ["🧭","Guia interativo"];
+  if (url.includes("sites.google")) return ["🌐","Site"];
+  if (url.includes("portal.ifce")) return ["🎓","Portal do curso"];
+  if (url.includes("vercel.app") || url.includes("github.io")) return ["💻","Sistema"];
+  if (url.includes("script.google")) return ["⚙️","Sistema"];
+  return ["🔗","Página"];
+}
+
+function cardHTML(i){
+  const [ic, tipo] = tipoDe(i.url, i.figura, i.pessoa);
+  const corpo = `<span class="ic">${ic}</span><span><div class="nome">${esc(i.nome)}</div><div class="tipo">${tipo}</div></span>`;
+  if (i.figura) return `<a class="card" href="${esc(i.figura)}" data-figura="${esc(i.figura)}" data-tit="${esc(i.nome)}">${corpo}</a>`;
+  return i.url
+    ? `<a class="card${i.destaque ? " destaque" : ""}" href="${esc(i.url)}" target="_blank" rel="noopener">${corpo}</a>`
+    : `<div class="card${i.pessoa ? " pessoa" : ""}" title="${i.pessoa ? "" : "Ainda sem arquivo"}">${corpo}</div>`;
+}
+
+function corDe(el, cor){
+  Object.entries(CORES[cor] || CORES.verde).forEach(([k,v]) => el.style.setProperty("--"+k, v));
+}
+
+function blocoHTML(b){
+  let h = `<div class="bloco" id="${esc(b.id)}"><h3>${esc(b.titulo)}</h3>` + (b.desc ? `<p class="desc">${esc(b.desc)}</p>` : "");
+  let itens = "";
+  if (b.equipe && b.equipe.length)
+    itens += `<div class="equipe">${b.equipe.map(p => `<div><b>${esc(p.nome)}</b><br><span>${esc(p.cargo)}</span></div>`).join("")}</div>`;
+  if (b.aviso)
+    itens += `<div class="aviso"><h5>${esc(b.aviso.titulo)}</h5><ul>${b.aviso.itens.map(t => `<li>${t}</li>`).join("")}</ul></div>`;
+  if (b.cursos)
+    itens += `<div class="cursos-grade">${b.cursos.map(c => `<a class="curso-card" href="${esc(c.url)}" target="_blank" rel="noopener"><img src="${esc(c.img)}" alt="" loading="lazy"><div><b>${esc(c.sigla)}</b><small>${esc(c.nome)}</small></div></a>`).join("")}</div>`;
+  b.grupos.forEach(g => {
+    if (g.titulo) itens += `<h4>${esc(g.titulo)}</h4>`;
+    itens += `<div class="grade" style="margin-top:${g.titulo ? 0 : 10}px">${g.itens.map(cardHTML).join("")}</div>`;
+  });
+  const figs = (b.figuras || []).map(f =>
+    `<figure data-src="${esc(f.src)}" data-tit="${esc(f.titulo)}"><img src="${esc(f.src)}" alt="${esc(f.titulo)}" loading="lazy">
+     <figcaption><b>${esc(f.titulo)}</b><span>🔍 Ampliar</span></figcaption></figure>`);
+  if (b.pdf) figs.push(`<div class="pdf"><iframe src="${esc(b.pdf.src)}" title="${esc(b.pdf.titulo)}" loading="lazy"></iframe><div>${esc(b.pdf.titulo)}</div></div>`);
+  h += figs.length
+    ? `<div class="corpo com-fig"><div>${itens}</div><div class="figuras">${figs.join("")}</div></div>`
+    : `<div class="corpo">${itens}</div>`;
+  return h + `</div>`;
+}
+
+const abas = document.getElementById("abas");
+const conteudo = document.getElementById("conteudo");
+let atual = null;
+
+ABAS.forEach((a, n) => {
+  const b = document.createElement("button");
+  b.className = "aba"; b.dataset.id = a.id;
+  b.innerHTML = `<span class="num">${n + 1}</span><span>${a.icone} ${esc(a.titulo)}</span>`;
+  corDe(b, a.cor);
+  b.onclick = () => { mostrar(a.id); history.replaceState(null, "", "#" + a.id); };
+  abas.appendChild(b);
+});
+
+function mostrar(id){
+  id = APELIDOS[id] || id;
+  const a = ABAS.find(x => x.id === id) || ABAS[0];
+  atual = a.id;
+  document.querySelectorAll(".aba").forEach(b => b.classList.toggle("ativa", b.dataset.id === a.id));
+  const p = document.createElement("section");
+  p.className = "painel"; corDe(p, a.cor);
+  let h = `<h2>${a.icone} ${esc(a.titulo)}</h2><p class="intro">${esc(a.intro)}</p>`;
+  if (a.blocos.length > 1)
+    h += `<div class="indice">Nesta aba: ${a.blocos.map(b => `<a href="#${esc(b.id)}" data-bloco="${esc(b.id)}">${esc(b.titulo)}</a>`).join("")}</div>`;
+  h += a.blocos.map(blocoHTML).join("");
+  p.innerHTML = h;
+  conteudo.replaceChildren(p);
+}
+
+// Índice da aba: rola até o bloco sem trocar de aba
+conteudo.addEventListener("click", e => {
+  const link = e.target.closest("a[data-bloco]");
+  if (!link) return;
+  e.preventDefault();
+  document.getElementById(link.dataset.bloco).scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+// Busca em todas as abas
+document.getElementById("busca").addEventListener("input", e => {
+  const q = semAcento(e.target.value.trim());
+  if (!q){ abas.style.display = ""; mostrar(atual); return; }
+  abas.style.display = "none";
+  const p = document.createElement("section");
+  p.className = "painel"; corDe(p, "cinza");
+  let h = `<h2>Resultados para “${esc(e.target.value.trim())}”</h2>`, total = 0;
+  ABAS.forEach(a => a.blocos.forEach(b => {
+    const extra = [
+      ...(b.cursos || []).map(c => ({nome:c.sigla + " – " + c.nome, url:c.url})),
+      ...(b.equipe || []).map(p => ({nome:p.nome + " (" + p.cargo + ")", url:"", pessoa:true})),
+    ];
+    const itens = [...b.grupos.flatMap(g => g.itens.map(i => ({...i, g:g.titulo || ""}))), ...extra]
+      .filter(i => semAcento(i.nome + " " + i.g + " " + b.titulo).includes(q));
+    if (!itens.length) return;
+    total += itens.length;
+    const c = CORES[a.cor];
+    h += `<div class="res-sec" style="--forte:${c.forte};--claro:${c.claro};--medio:${c.medio};--linha:${c.linha}">
+          <h4>${a.icone} ${esc(a.titulo)} › ${esc(b.titulo.replace(/^\S+\s/, ""))}</h4><div class="grade">${itens.map(cardHTML).join("")}</div></div>`;
+  }));
+  if (!total) h += `<p class="vazio">Nenhum item encontrado.</p>`;
+  p.innerHTML = h;
+  conteudo.replaceChildren(p);
+});
+
+// Ampliar figuras
+const zoom = document.getElementById("zoom");
+function ampliar(src, tit){
+  document.getElementById("zoom-img").src = src;
+  document.getElementById("zoom-img").alt = tit;
+  document.getElementById("zoom-abrir").href = src;
+  zoom.classList.add("on");
+}
+conteudo.addEventListener("click", e => {
+  const c = e.target.closest("a[data-figura]");
+  if (c){ e.preventDefault(); ampliar(c.dataset.figura, c.dataset.tit); return; }
+  const f = e.target.closest("figure");
+  if (f) ampliar(f.dataset.src, f.dataset.tit);
+});
+// ---- Organograma: coordenações de curso (nome, coordenador, e-mail) ----
+// Fonte: portal.ifce.edu.br/cursos/buscar/?campus=caninde
+const COORDENACOES = [
+  {grupo:"Técnicos", cursos:[
+    {curso:"Eletrônica", tipo:"Téc. Integrado", coord:"Geyziane Lima de Castro", email:"celetro.caninde@ifce.edu.br"},
+    {curso:"Eventos", tipo:"Téc. Integrado", coord:"Francisco Ricardo Moreira Sampaio", email:"ceven.caninde@ifce.edu.br"},
+    {curso:"Informática", tipo:"Téc. Subsequente", coord:"Elizângela de Souza Rebouças", email:"ctinf.caninde@ifce.edu.br"},
+  ]},
+  {grupo:"Tecnólogos", cursos:[
+    {curso:"Análise e Desenvolvimento de Sistemas", nome:"ADS", tipo:"Tecnólogo", coord:"Raphael Torres Santos Carvalho", email:"coordenacao.ads@caninde.ifce.edu.br"},
+    {curso:"Redes de Computadores", nome:"Redes", tipo:"Tecnólogo", coord:"George Harinson Martins Castro", email:"credes.caninde@ifce.edu.br"},
+    {curso:"Gestão de Turismo", nome:"Gestão de Turismo", tipo:"Tecnólogo", coord:"Fernanda Rosalina da Silva Meireles", email:"cgetur.caninde@ifce.edu.br"},
+  ]},
+  {grupo:"Licenciaturas", cursos:[
+    {curso:"Educação Física", tipo:"Licenciatura", coord:"Leandro Araujo de Sousa", email:"clef.caninde@ifce.edu.br"},
+    {curso:"Matemática", tipo:"Licenciatura", coord:"João Luiz Batista de Melo Júnior", email:"clmat.caninde@ifce.edu.br"},
+    {curso:"Música", tipo:"Licenciatura", coord:"Yuri Carvalho Barreto", email:"clmus.caninde@ifce.edu.br"},
+    {curso:"Pedagogia", tipo:"Licenciatura", coord:"Natália Ayres da Silva", email:"clp.caninde@ifce.edu.br"},
+  ]},
+];
+const CARDS_CURSOS = COORDENACOES.flatMap(g => g.cursos).map(c => {
+  const assunto = encodeURIComponent("Contato com a Coordenação do curso de " + c.curso);
+  const curto = c.coord.split(" ").filter(w => !["de","da","do","dos","das"].includes(w.toLowerCase())).slice(0, 2).join(" ");
+  const a = document.createElement("a");
+  a.className = "org-curso"; a.href = `mailto:${c.email}?subject=${assunto}`; a.target = "_blank"; a.rel = "noopener";
+  a.title = `${c.curso} (${c.tipo}) – ${c.coord} – ${c.email}`;
+  a.innerHTML = `<b>✉ ${esc(c.nome || c.curso)}</b><small>${esc(curto)}</small>`;
+  return a;
+});
+// Em telas médias e pequenas, os cursos ocupam o espaço ao lado de Laboratórios e o restante vai para o quadro de baixo
+function distribuirCursos(){
+  const lado = document.getElementById("org-cursos-lado"), main = document.getElementById("org-cursos");
+  lado.replaceChildren(); main.replaceChildren(); lado.style.height = ""; lado.classList.remove("so");
+  main.style.gridTemplateColumns = "";
+  const estreito = getComputedStyle(document.querySelector(".org-coord")).display === "contents";
+  if (!estreito){ lado.style.display = "none"; main.style.display = ""; CARDS_CURSOS.forEach(c => main.appendChild(c)); return; }
+  lado.style.display = "flex";
+  const total = CARDS_CURSOS.length;
+  const limite = document.querySelector(".org-lab .org-caixa").getBoundingClientRect().bottom;
+  const topo = lado.getBoundingClientRect().top;
+  lado.style.height = Math.max(0, limite - topo) + "px";
+  const amostra = CARDS_CURSOS[0]; amostra.style.flex = "none"; lado.appendChild(amostra);
+  const minimo = amostra.getBoundingClientRect().height; amostra.style.flex = ""; lado.replaceChildren();
+  const util = limite - topo - 14, gap = 6;
+  let k = Math.max(1, Math.floor((util + gap) / (minimo + gap)));
+  if ((total - k) % 2) k = ((k + 1) * (minimo - 3) + k * gap <= util) ? k + 1 : k - 1;
+  k = Math.max(0, Math.min(total, k));
+  CARDS_CURSOS.forEach((c, i) => (i < k ? lado : main).appendChild(c));
+  const resto = total - k;
+  if (!resto){ main.style.display = "none"; lado.classList.add("so"); return; }
+  main.style.display = "";
+  const colunas = window.innerWidth >= 560 ? Math.ceil(resto / 2) : 2;
+  main.style.gridTemplateColumns = `repeat(${colunas}, minmax(0,1fr))`;
+}
+distribuirCursos();
+let _t; window.addEventListener("resize", () => { clearTimeout(_t); _t = setTimeout(distribuirCursos, 120); });
+if (document.fonts) document.fonts.ready.then(distribuirCursos);
+// Cabeçalhos dos setores abrem a aba e a parte certa
+document.querySelectorAll(".org a.org-cab").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const [aba, bloco] = a.dataset.ir.split(":");
+  document.getElementById("busca").value = ""; abas.style.display = "";
+  mostrar(aba); history.replaceState(null, "", "#" + aba);
+  const alvo = document.getElementById(bloco);
+  if (alvo) setTimeout(() => alvo.scrollIntoView({behavior:"smooth", block:"start"}), 50);
+}));
+const fechar = () => zoom.classList.remove("on");
+document.getElementById("zoom-fechar").onclick = fechar;
+zoom.addEventListener("click", e => { if (e.target === zoom) fechar(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+
+mostrar((location.hash || "").slice(1) || ABAS[0].id);
+window.addEventListener("hashchange", () => mostrar(location.hash.slice(1)));
+</script>
+</body>
+</html>
