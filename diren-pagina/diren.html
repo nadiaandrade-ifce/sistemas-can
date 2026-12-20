@@ -168,6 +168,9 @@
   .curso-card b{display:block;font-size:14px;color:var(--forte)}
   .curso-card small{display:block;font-size:12px;color:var(--cinza);line-height:1.3;margin-top:2px}
 
+  #b-cti figure img{height:300px}
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
   /* Figuras */
   .corpo.com-fig{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
   .corpo.com-fig .grade{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
@@ -424,6 +427,16 @@ const ABAS = [
           {nome:"Regulamento do Laboratório de Química", url:"https://drive.google.com/file/d/1F3EYnrxbKyHCv6XxBPIYjlvzFc_ZLD5A/view?usp=share_link"},
         ]},
       ]},
+      { id:"b-cti", titulo:"💻 Laboratórios – CTI: e-mail institucional do aluno",
+        desc:"Passo a passo da CTI para o aluno criar o e-mail @aluno.ifce.edu.br pelo SUAP. Em caso de dúvida, procure a CTI do campus.",
+        grupos:[
+        { itens:[
+          {nome:"Crie seu e-mail institucional @aluno.ifce.edu.br (passo a passo)", figura:"img/cti-email-aluno.jpg", destaque:true},
+          {nome:"SUAP – acesso ao sistema", url:"https://suap.ifce.edu.br"},
+        ]},
+      ], figuras:[
+        {src:"img/cti-email-aluno.jpg", titulo:"Crie seu e-mail institucional – CTI"},
+      ]},
       { id:"b-bib", titulo:"📖 Biblioteca",
         equipe:[
           {nome:"Maria de Jesus Silva da Nobrega Oliveira", cargo:"Bibliotecária"},
@@ -477,7 +490,7 @@ const ABAS = [
 
 // Endereços que abrem uma aba direto (diren.html#pitrit etc.)
 const APELIDOS = {pitrit:"docentes", horarios:"planejamento", calendario:"planejamento", cae:"setores", ctp:"setores", cca:"setores",
-  laboratorios:"setores", biblioteca:"setores", atas:"externos"};
+  laboratorios:"setores", cti:"setores", email:"setores", "e-mail":"setores", biblioteca:"setores", atas:"externos"};
 
 // Cores: forte (título/borda), claro (fundo), medio (passar o mouse), linha (contorno)
 const CORES = {
