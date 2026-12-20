@@ -84,6 +84,14 @@
   .painel[data-aba="setores"] .grade{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
   @media (max-width:760px){.painel[data-aba="setores"] .blocos{grid-template-columns:1fr}}
   .nome{overflow-wrap:break-word}
+  /* Sem barra de rolagem interna quando incorporado (a rolagem continua funcionando) */
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
+  /* Aba Setores mais compacta */
+  .painel[data-aba="setores"] .bloco{margin-top:14px}
+  .painel[data-aba="setores"] .equipe{margin:8px 0 2px;padding:7px 10px}
+  .painel[data-aba="setores"] a.card,.painel[data-aba="setores"] div.card{padding:7px 10px}
+  .painel[data-aba="setores"] .grade{gap:7px}
   .obs{font-size:11.5px;color:var(--cinza);margin-top:4px;line-height:1.35}
   .r-cons{background:linear-gradient(135deg,#7a4fb5,#9a72d1)}
 
